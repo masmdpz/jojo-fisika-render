@@ -1,0 +1,36 @@
+name: remotion-stills
+on:
+  workflow_dispatch:
+jobs:
+  stills:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip project
+        run: unzip -o crazy-diamond-project-v3.zip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: project/package-lock.json
+      - name: Install dependencies
+        working-directory: project
+        run: npm ci --no-audit --no-fund
+      - name: Ensure Remotion browser
+        working-directory: project
+        run: npx remotion browser ensure
+      - name: Render stage-5 stills
+        working-directory: project
+        env:
+          REMOTION_GL: swangle
+        run: |
+          free -h; nproc
+          time node scripts/stage5_stills.mjs
+          ls -lh ../stage5-stills
+      - name: Upload stills
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage5-stills-v3
+          path: stage5-stills/
+          if-no-files-found: error
