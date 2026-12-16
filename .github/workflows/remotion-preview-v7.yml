@@ -1,0 +1,37 @@
+name: remotion-preview-v7
+on:
+  workflow_dispatch:
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip project
+        run: unzip -o crazy-diamond-project-v7.zip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: crazy-diamond/project/package-lock.json
+      - name: Install dependencies
+        working-directory: crazy-diamond/project
+        run: npm ci --no-audit --no-fund
+      - name: Ensure Remotion browser
+        working-directory: crazy-diamond/project
+        run: npx remotion browser ensure
+      - name: Render motion preview v7 (0-33s, 540x960, swangle)
+        working-directory: crazy-diamond/project
+        env:
+          REMOTION_GL: swangle
+        run: |
+          free -h; nproc
+          time node scripts/preview_motion.mjs
+          ls -lh ../preview-motion
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,r_frame_rate,codec_name -of default=noprint_wrappers=1 ../preview-motion/crazy-diamond-preview-v7.mp4 || true
+      - name: Upload preview MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: preview-motion-v7
+          path: crazy-diamond/preview-motion/
+          if-no-files-found: error
