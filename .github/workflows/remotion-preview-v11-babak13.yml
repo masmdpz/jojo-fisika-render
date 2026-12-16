@@ -1,0 +1,103 @@
+name: remotion-preview-v11-babak13
+on:
+  workflow_dispatch:
+jobs:
+  render-chunk:
+    name: chunk-${{ matrix.chunk }} (frame ${{ matrix.start }}-${{ matrix.end }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { chunk: 0, start: 0, end: 299 }
+          - { chunk: 1, start: 300, end: 599 }
+          - { chunk: 2, start: 600, end: 899 }
+          - { chunk: 3, start: 900, end: 1199 }
+          - { chunk: 4, start: 1200, end: 1499 }
+          - { chunk: 5, start: 1500, end: 1799 }
+          - { chunk: 6, start: 1800, end: 2099 }
+          - { chunk: 7, start: 2100, end: 2399 }
+    steps:
+      - name: "Install ffmpeg (prasyarat wajib: runner tidak menyediakannya)"
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          ffmpeg -version | head -1
+          ffprobe -version | head -1
+      - uses: actions/checkout@v4
+      - name: Unzip project
+        run: unzip -o crazy-diamond-project-v11-babak13.zip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: crazy-diamond/project/package-lock.json
+      - name: Install dependencies
+        working-directory: crazy-diamond/project
+        run: npm ci --no-audit --no-fund
+      - name: Ensure Remotion browser
+        working-directory: crazy-diamond/project
+        run: npx remotion browser ensure
+      - name: Render chunk ${{ matrix.chunk }} (frame ${{ matrix.start }}-${{ matrix.end }}, 540x960, swangle)
+        working-directory: crazy-diamond/project
+        env:
+          REMOTION_GL: swangle
+        run: |
+          free -h; nproc
+          time node scripts/preview_motion.mjs --start ${{ matrix.start }} --end ${{ matrix.end }} --out chunk-${{ matrix.chunk }}.mp4
+          ls -lh ../preview-motion
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,r_frame_rate,codec_name,nb_frames -of default=noprint_wrappers=1 ../preview-motion/chunk-${{ matrix.chunk }}.mp4 || true
+      - name: Upload chunk MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: preview-chunk-${{ matrix.chunk }}
+          path: crazy-diamond/preview-motion/chunk-${{ matrix.chunk }}.mp4
+          if-no-files-found: error
+  merge:
+    name: gabung 8 chunk babak 1-3 jadi preview-motion-v11-babak13
+    needs: render-chunk
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: "Install ffmpeg (prasyarat wajib: runner tidak menyediakannya)"
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          ffmpeg -version | head -1
+          ffprobe -version | head -1
+      - uses: actions/checkout@v4
+      - name: Unzip project (script audio)
+        run: unzip -o crazy-diamond-project-v11-babak13.zip
+      - name: Install edge-tts + numpy (suara dibuat di CI)
+        run: pip install --quiet edge-tts numpy && python3 -c "import edge_tts, numpy; print('audio deps ok')"
+      - name: Download semua chunk
+        uses: actions/download-artifact@v4
+        with:
+          pattern: preview-chunk-*
+          path: chunks
+          merge-multiple: true
+      - name: Gabungkan chunk 0-7 (babak 1-3, frame 0-2399, 80 dtk) jadi satu MP4
+        run: |
+          ls -lh chunks
+          for i in $(seq 0 7); do
+            test -f "chunks/chunk-$i.mp4" || { echo "chunk-$i.mp4 hilang"; exit 1; }
+            echo "file '$PWD/chunks/chunk-$i.mp4'" >> concat.txt
+          done
+          cat concat.txt
+          mkdir -p preview-motion-v11-babak13
+          if ! ffmpeg -y -f concat -safe 0 -i concat.txt -c copy preview-motion-v11-babak13/crazy-diamond-preview-v11-babak13.mp4; then
+            echo "concat stream-copy gagal, encode ulang"
+            ffmpeg -y -f concat -safe 0 -i concat.txt -c:v libx264 -crf 23 -preset veryfast -pix_fmt yuv420p -r 30 preview-motion-v11-babak13/crazy-diamond-preview-v11-babak13.mp4
+          fi
+          python3 crazy-diamond/project/scripts/make_audio.py audio-mix.wav
+          ffmpeg -y -i preview-motion-v11-babak13/crazy-diamond-preview-v11-babak13.mp4 -i audio-mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -t 80 preview-motion-v11-babak13/crazy-diamond-preview-v11-babak13-bersuara.mp4
+          mv preview-motion-v11-babak13/crazy-diamond-preview-v11-babak13-bersuara.mp4 preview-motion-v11-babak13/crazy-diamond-preview-v11-babak13.mp4
+          ls -lh preview-motion-v11-babak13
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,r_frame_rate,codec_name,nb_frames -of default=noprint_wrappers=1 preview-motion-v11-babak13/crazy-diamond-preview-v11-babak13.mp4
+      - name: Upload preview MP4 gabungan
+        uses: actions/upload-artifact@v4
+        with:
+          name: preview-motion-v11-babak13
+          path: preview-motion-v11-babak13/
+          if-no-files-found: error
