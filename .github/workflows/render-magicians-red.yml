@@ -1,0 +1,112 @@
+name: Render Magicians Red (matrix chunk paralel)
+
+# Paket render GitHub Actions untuk Magician's Red full.
+# Pola sama dengan render-star-platinum.yml, bedanya matrix dibuat dinamis
+# dari project/scripts/mr_chunks.json oleh job "setup", jadi total frame
+# per blok cukup diubah di satu file JSON itu sebelum trigger full.
+#
+# Trigger: tab Actions -> "Render Magicians Red" -> Run workflow.
+#   mode=test  -> 1 chunk kecil 60 frame (blok pertama) untuk bukti pipeline.
+#   mode=full  -> semua chunk paralel (max 16 job sekaligus).
+#   preset=full   -> MagiciansRedBlokA/B/C (komposisi full, total di mr_chunks.json)
+#   preset=babak1 -> MagiciansRedColdOpen + MagiciansRedBabak1-3D (sudah ada)
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "test = 1 chunk kecil 60 frame, full = semua chunk"
+        type: choice
+        options: [test, full]
+        default: test
+      preset:
+        description: "full = Blok A/B/C, babak1 = ColdOpen+Babak1 yang sudah ada"
+        type: choice
+        options: [full, babak1]
+        default: full
+      scale:
+        description: "0.5 = 540x960, 1 = 1080x1920"
+        type: choice
+        options: ["0.5", "1"]
+        default: "0.5"
+      chunk_size:
+        description: "Frame per chunk (kosong = dari mr_chunks.json, default 300)"
+        type: string
+        default: ""
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.gen.outputs.matrix }}
+      count: ${{ steps.gen.outputs.count }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -qo gh-upload.zip
+      - id: gen
+        env:
+          MODE: ${{ inputs.mode }}
+          PRESET: ${{ inputs.preset }}
+          CHUNK_SIZE: ${{ inputs.chunk_size }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          cfg = json.load(open("project/scripts/mr_chunks.json"))
+          size = int(os.environ["CHUNK_SIZE"] or cfg.get("chunkSize", 300))
+          blocks = cfg["presets"][os.environ["PRESET"]]
+          include = []
+          for b in blocks:
+              for start in range(0, b["total"], size):
+                  include.append({
+                      "blok": b["blok"], "comp": b["comp"],
+                      "start": start, "end": min(start + size - 1, b["total"] - 1),
+                  })
+          if os.environ["MODE"] == "test":
+              first = dict(include[0]); first["end"] = min(first["start"] + 59, first["end"])
+              include = [first]
+          print(f"preset={os.environ['PRESET']} mode={os.environ['MODE']} chunk={size} jobs={len(include)}")
+          for i in include: print(i)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write("matrix=" + json.dumps({"include": include}) + "\n")
+              f.write(f"count={len(include)}\n")
+          PY
+
+  render:
+    needs: setup
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix: ${{ fromJSON(needs.setup.outputs.matrix) }}
+    name: chunk-${{ matrix.blok }}-${{ matrix.start }}-${{ matrix.end }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -qo gh-upload.zip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: project/package-lock.json
+      - name: Install deps + Chromium Remotion
+        working-directory: project
+        run: |
+          npm ci --no-audit --no-fund
+          npx remotion browser ensure
+      - name: Render chunk ${{ matrix.comp }} ${{ matrix.start }}-${{ matrix.end }}
+        working-directory: project
+        run: |
+          node scripts/mr_full.mjs chunk \
+            "${{ matrix.comp }}" ${{ matrix.start }} ${{ matrix.end }} \
+            "../chunk-${{ matrix.blok }}-${{ matrix.start }}-${{ matrix.end }}.mp4" \
+            4 "${{ inputs.scale }}"
+      - name: Cek hasil chunk
+        run: |
+          ls -lh chunk-*.mp4
+          ffprobe -v error -show_entries stream=width,height,r_frame_rate,nb_frames \
+            -show_entries format=duration -of default=noprint_wrappers=1 chunk-*.mp4 || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.blok }}-${{ matrix.start }}-${{ matrix.end }}
+          path: chunk-*.mp4
+          if-no-files-found: error
+          retention-days: 7
