@@ -57,7 +57,7 @@ jobs:
           for b in blocks:
               for start in range(0, b["total"], size):
                   include.append({
-                      "blok": b["blok"], "comp": b["comp"],
+                      "blok": b.get("blok") or b.get("label","sisa").lower(), "comp": b["comp"],
                       "start": start, "end": min(start + size - 1, b["total"] - 1),
                   })
           if os.environ["MODE"] == "test":
