@@ -21,8 +21,8 @@ on:
       preset:
         description: "full = Blok A/B/C, babak1 = ColdOpen+Babak1 yang sudah ada"
         type: choice
-        options: [full, babak1]
-        default: full
+        options: [sisa, full, babak1]
+        default: sisa
       scale:
         description: "0.5 = 540x960, 1 = 1080x1920"
         type: choice
