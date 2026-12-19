@@ -1,0 +1,117 @@
+name: Render The World (matrix chunk paralel)
+
+# Paket render GitHub Actions untuk The World babak 1 (long, landscape).
+# Pola sama dengan render-magicians-red.yml yang berhasil: repo hanya berisi
+# gh-upload.zip + workflow ini; tiap job unzip dulu, matrix dibuat dinamis
+# dari project/scripts/tw_chunks.json oleh job "setup".
+#
+# Trigger: tab Actions -> "Render The World" -> Run workflow.
+#   mode=full (default) -> semua chunk paralel (max 16 job sekaligus).
+#   mode=test           -> 1 chunk kecil 60 frame (chunk pertama) bukti pipeline.
+#   preset=babak1       -> TheWorldBabak1-3D frame 5676-8513 (sisa babak 1),
+#                          chunk 300 frame = 10 job.
+#   scale=0.5 (default) -> 960x540, scale=1 -> 1920x1080.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "full = semua chunk, test = 1 chunk kecil 60 frame"
+        type: choice
+        options: [full, test]
+        default: full
+      preset:
+        description: "babak1 = TheWorldBabak1-3D frame 5676-8513"
+        type: choice
+        options: [babak1]
+        default: babak1
+      scale:
+        description: "0.5 = 960x540, 1 = 1920x1080"
+        type: choice
+        options: ["0.5", "1"]
+        default: "0.5"
+      chunk_size:
+        description: "Frame per chunk (kosong = dari tw_chunks.json, default 300)"
+        type: string
+        default: ""
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.gen.outputs.matrix }}
+      count: ${{ steps.gen.outputs.count }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -qo gh-upload.zip
+      - id: gen
+        env:
+          MODE: ${{ inputs.mode }}
+          PRESET: ${{ inputs.preset }}
+          CHUNK_SIZE: ${{ inputs.chunk_size }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          cfg = json.load(open("project/scripts/tw_chunks.json"))
+          size = int(os.environ["CHUNK_SIZE"] or cfg.get("chunkSize", 300))
+          blocks = cfg["presets"][os.environ["PRESET"]]
+          include = []
+          for b in blocks:
+              lo = b.get("start", 0)
+              hi = b["end"] if "end" in b else b["total"] - 1
+              for start in range(lo, hi + 1, size):
+                  include.append({
+                      "blok": b.get("blok") or b.get("label", "babak1").lower(), "comp": b["comp"],
+                      "start": start, "end": min(start + size - 1, hi),
+                  })
+          if not include:
+              raise SystemExit("matrix kosong: cek tw_chunks.json")
+          if os.environ["MODE"] == "test":
+              first = dict(include[0]); first["end"] = min(first["start"] + 59, first["end"])
+              include = [first]
+          print(f"preset={os.environ['PRESET']} mode={os.environ['MODE']} chunk={size} jobs={len(include)}")
+          for i in include: print(i)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write("matrix=" + json.dumps({"include": include}) + "\n")
+              f.write(f"count={len(include)}\n")
+          PY
+
+  render:
+    needs: setup
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix: ${{ fromJSON(needs.setup.outputs.matrix) }}
+    name: chunk-${{ matrix.blok }}-${{ matrix.start }}-${{ matrix.end }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -qo gh-upload.zip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: project/package-lock.json
+      - name: Install deps + Chromium Remotion
+        working-directory: project
+        run: |
+          npm ci --no-audit --no-fund
+          npx remotion browser ensure
+      - name: Render chunk ${{ matrix.comp }} ${{ matrix.start }}-${{ matrix.end }}
+        working-directory: project
+        run: |
+          node scripts/tw_full.mjs chunk \
+            "${{ matrix.comp }}" ${{ matrix.start }} ${{ matrix.end }} \
+            "../chunk-${{ matrix.blok }}-${{ matrix.start }}-${{ matrix.end }}.mp4" \
+            4 "${{ inputs.scale }}"
+      - name: Cek hasil chunk
+        run: |
+          ls -lh chunk-*.mp4
+          ffprobe -v error -show_entries stream=width,height,r_frame_rate,nb_frames \
+            -show_entries format=duration -of default=noprint_wrappers=1 chunk-*.mp4 || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.blok }}-${{ matrix.start }}-${{ matrix.end }}
+          path: chunk-*.mp4
+          if-no-files-found: error
+          retention-days: 7
