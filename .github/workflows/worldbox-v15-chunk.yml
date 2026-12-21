@@ -1,0 +1,27 @@
+name: worldbox-v15-chunk
+on:
+  workflow_dispatch:
+    inputs:
+      start: {default: "9408"}
+      end: {default: "10007"}
+  push:
+    paths: ["worldbox-v15/**", ".github/workflows/worldbox-v15-chunk.yml"]
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install pillow numpy scipy && sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-core
+      - name: Render chunk v15 (frame 9408-10007, tanpa adegan samping)
+        env: {V11_ROOT: "${{ github.workspace }}/worldbox-v15-root"}
+        run: |
+          mkdir -p worldbox-v15-root/v15-landscape/parallel worldbox-v15-root/v15-landscape/side3d/frames
+          cp worldbox-v15/render_v15.py worldbox-v15/camera_v14.py worldbox-v15/bencana_v14.py worldbox-v15/agents_irrigation_v14.py worldbox-v15/alignment.json worldbox-v15/narasi-polos.txt worldbox-v15-root/v15-landscape/
+          cp worldbox-v15/parallel/shotplan-v14.json worldbox-v15-root/v15-landscape/parallel/
+          cp -r worldbox-v15/bases worldbox-v15-root/v15-landscape/bases
+          python3 worldbox-v15-root/v15-landscape/render_v15.py chunk ${{ inputs.start || 9408 }} $(( ${{ inputs.end || 10007 }} + 1 )) chunk-gha-v15.mp4
+          ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames,width,height,r_frame_rate -of csv=p=0 chunk-gha-v15.mp4
+      - uses: actions/upload-artifact@v4
+        with: {name: worldbox-v15-chunk, path: chunk-gha-v15.mp4}
