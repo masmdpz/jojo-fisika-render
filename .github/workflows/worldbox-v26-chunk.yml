@@ -1,0 +1,28 @@
+name: worldbox-v26-chunk
+on:
+  workflow_dispatch:
+    inputs:
+      start: {default: "9408"}
+      end: {default: "10007"}
+  push:
+    paths: ["worldbox-v26.zip", ".github/workflows/worldbox-v26-chunk.yml"]
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install pillow numpy scipy && sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-core
+      - name: Render chunk v26 frame 9408-10007 (600 frame)
+        env: {V11_ROOT: "${{ github.workspace }}/worldbox-v26-root"}
+        run: |
+          unzip -qo worldbox-v26.zip
+          ROOT="$V11_ROOT"; mkdir -p "$ROOT/v26-landscape"
+          cp -r worldbox-v26/. "$ROOT/v26-landscape/"
+          echo 'chunk tanpa adegan samping'
+          python3 "$ROOT/v26-landscape/render_v26.py" chunk ${{ inputs.start || 9408 }} $(( ${{ inputs.end || 10007 }} + 1 )) chunk-gha-v26.mp4
+          N=$(ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of csv=p=0 chunk-gha-v26.mp4)
+          echo "chunk frames=$N"; test "$N" -eq 600
+      - uses: actions/upload-artifact@v4
+        with: {name: worldbox-v26-chunk, path: chunk-gha-v26.mp4}
