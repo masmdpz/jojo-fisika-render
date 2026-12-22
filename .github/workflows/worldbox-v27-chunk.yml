@@ -1,0 +1,28 @@
+name: worldbox-v27-chunk
+on:
+  workflow_dispatch:
+    inputs:
+      start: {default: "9408"}
+      end: {default: "10007"}
+  push:
+    paths: ["worldbox-v27.zip", ".github/workflows/worldbox-v27-chunk.yml"]
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install pillow numpy scipy && sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-core
+      - name: Render chunk v27 frame 9408-10007 (600 frame)
+        env: {V11_ROOT: "${{ github.workspace }}/worldbox-v27-root"}
+        run: |
+          unzip -qo worldbox-v27.zip
+          ROOT="$V11_ROOT"; mkdir -p "$ROOT/v27-landscape"
+          cp -r worldbox-v27/. "$ROOT/v27-landscape/"
+          echo 'chunk tanpa adegan samping'
+          python3 "$ROOT/v27-landscape/render_v27.py" chunk ${{ inputs.start || 9408 }} $(( ${{ inputs.end || 10007 }} + 1 )) chunk-gha-v27.mp4
+          N=$(ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of csv=p=0 chunk-gha-v27.mp4)
+          echo "chunk frames=$N"; test "$N" -eq 600
+      - uses: actions/upload-artifact@v4
+        with: {name: worldbox-v27-chunk, path: chunk-gha-v27.mp4}
