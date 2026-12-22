@@ -1,0 +1,31 @@
+name: worldbox-v18-chunk
+on:
+  workflow_dispatch:
+    inputs:
+      start: {default: "9408"}
+      end: {default: "10007"}
+  push:
+    paths: ["worldbox-v18/**", ".github/workflows/worldbox-v18-chunk.yml"]
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install pillow numpy scipy && sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-core
+      - name: Render chunk v18 frame 9408-10007 (600 frame)
+        env: {V11_ROOT: "${{ github.workspace }}/worldbox-v18-root"}
+        run: |
+          ROOT="$V11_ROOT"; mkdir -p "$ROOT/v18-landscape/parallel" "$ROOT/v18-landscape/side3d/frames"
+          cp worldbox-v18/*.py worldbox-v18/*.json worldbox-v18/*.txt "$ROOT/v18-landscape/" 2>/dev/null || true
+          cp worldbox-v18/parallel/*.json "$ROOT/v18-landscape/parallel/" 2>/dev/null || true
+          cp -r worldbox-v18/bases-v18 "$ROOT/v18-landscape/bases-v18"
+          mkdir -p "$ROOT/v18-landscape/side3d/frames/v15-koperasi-owo17"
+          ffmpeg -y -v error -i worldbox-v18/side/v15-koperasi-owo17.mp4 -fps_mode passthrough -start_number 0 "$ROOT/v18-landscape/side3d/frames/v15-koperasi-owo17/f%05d.png"
+          test "$(ls "$ROOT/v18-landscape/side3d/frames/v15-koperasi-owo17" | wc -l)" -eq 265 || { echo 'frame segmen v15-koperasi-owo17 tidak lengkap'; exit 1; }
+          python3 "$ROOT/v18-landscape/render_v18.py" chunk ${{ inputs.start || 9408 }} $(( ${{ inputs.end || 10007 }} + 1 )) chunk-gha-v18.mp4
+          N=$(ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of csv=p=0 chunk-gha-v18.mp4)
+          echo "chunk frames=$N"; test "$N" -eq 600
+      - uses: actions/upload-artifact@v4
+        with: {name: worldbox-v18-chunk, path: chunk-gha-v18.mp4}
