@@ -1,0 +1,73 @@
+name: worldbox-v25-chunk
+on:
+  workflow_dispatch:
+    inputs:
+      start: {default: "9408"}
+      end: {default: "10007"}
+  push:
+    paths: ["worldbox-v25.zip", ".github/workflows/worldbox-v25-chunk.yml"]
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install pillow numpy scipy && sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-core
+      - name: Render chunk v25 frame 9408-10007 (600 frame)
+        env: {V11_ROOT: "${{ github.workspace }}/worldbox-v25-root"}
+        run: |
+          unzip -qo worldbox-v25.zip
+          ROOT="$V11_ROOT"; mkdir -p "$ROOT/v25-landscape/parallel"
+          cp worldbox-v25/*.py worldbox-v25/*.json worldbox-v25/*.txt "$ROOT/v25-landscape/" 2>/dev/null || true
+          cp worldbox-v25/parallel/*.json "$ROOT/v25-landscape/parallel/" 2>/dev/null || true
+          mkdir -p "$ROOT/v25-landscape/karakter-registry" && cp worldbox-v25/karakter-registry/npc-family-looks.json "$ROOT/v25-landscape/karakter-registry/npc-family-looks.json"
+          mkdir -p "$ROOT/v25-landscape/karakter-registry/karakter/masdum" && cp worldbox-v25/karakter-registry/karakter/masdum/01-kaki.png "$ROOT/v25-landscape/karakter-registry/karakter/masdum/01-kaki.png"
+          mkdir -p "$ROOT/v25-landscape/karakter-registry/karakter/masdum" && cp worldbox-v25/karakter-registry/karakter/masdum/02-lengan.png "$ROOT/v25-landscape/karakter-registry/karakter/masdum/02-lengan.png"
+          mkdir -p "$ROOT/v25-landscape/karakter-registry/karakter/masdum" && cp worldbox-v25/karakter-registry/karakter/masdum/03-badan.png "$ROOT/v25-landscape/karakter-registry/karakter/masdum/03-badan.png"
+          mkdir -p "$ROOT/v25-landscape/karakter-registry/karakter/masdum" && cp worldbox-v25/karakter-registry/karakter/masdum/06-kepala.png "$ROOT/v25-landscape/karakter-registry/karakter/masdum/06-kepala.png"
+          mkdir -p "$ROOT/v25-landscape/karakter-registry/karakter/masdum" && cp worldbox-v25/karakter-registry/karakter/masdum/07-rambut.png "$ROOT/v25-landscape/karakter-registry/karakter/masdum/07-rambut.png"
+          mkdir -p "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/bicara-besar--bicara-besar" && cp worldbox-v25/karakter-registry/karakter/masdum/mimik/bicara-besar--bicara-besar/08-mata.png "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/bicara-besar--bicara-besar/08-mata.png"
+          mkdir -p "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/bicara-besar--bicara-besar" && cp worldbox-v25/karakter-registry/karakter/masdum/mimik/bicara-besar--bicara-besar/09-alis.png "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/bicara-besar--bicara-besar/09-alis.png"
+          mkdir -p "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/bicara-besar--bicara-besar" && cp worldbox-v25/karakter-registry/karakter/masdum/mimik/bicara-besar--bicara-besar/10-mulut.png "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/bicara-besar--bicara-besar/10-mulut.png"
+          mkdir -p "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/bicara-kecil--bicara-kecil" && cp worldbox-v25/karakter-registry/karakter/masdum/mimik/bicara-kecil--bicara-kecil/08-mata.png "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/bicara-kecil--bicara-kecil/08-mata.png"
+          mkdir -p "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/bicara-kecil--bicara-kecil" && cp worldbox-v25/karakter-registry/karakter/masdum/mimik/bicara-kecil--bicara-kecil/09-alis.png "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/bicara-kecil--bicara-kecil/09-alis.png"
+          mkdir -p "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/bicara-kecil--bicara-kecil" && cp worldbox-v25/karakter-registry/karakter/masdum/mimik/bicara-kecil--bicara-kecil/10-mulut.png "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/bicara-kecil--bicara-kecil/10-mulut.png"
+          mkdir -p "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/datar--deadpan" && cp worldbox-v25/karakter-registry/karakter/masdum/mimik/datar--deadpan/08-mata.png "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/datar--deadpan/08-mata.png"
+          mkdir -p "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/datar--deadpan" && cp worldbox-v25/karakter-registry/karakter/masdum/mimik/datar--deadpan/09-alis.png "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/datar--deadpan/09-alis.png"
+          mkdir -p "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/datar--deadpan" && cp worldbox-v25/karakter-registry/karakter/masdum/mimik/datar--deadpan/10-mulut.png "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/datar--deadpan/10-mulut.png"
+          mkdir -p "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/gembira--joy" && cp worldbox-v25/karakter-registry/karakter/masdum/mimik/gembira--joy/08-mata.png "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/gembira--joy/08-mata.png"
+          mkdir -p "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/gembira--joy" && cp worldbox-v25/karakter-registry/karakter/masdum/mimik/gembira--joy/09-alis.png "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/gembira--joy/09-alis.png"
+          mkdir -p "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/gembira--joy" && cp worldbox-v25/karakter-registry/karakter/masdum/mimik/gembira--joy/10-mulut.png "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/gembira--joy/10-mulut.png"
+          mkdir -p "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/gugup--nervous" && cp worldbox-v25/karakter-registry/karakter/masdum/mimik/gugup--nervous/08-mata.png "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/gugup--nervous/08-mata.png"
+          mkdir -p "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/gugup--nervous" && cp worldbox-v25/karakter-registry/karakter/masdum/mimik/gugup--nervous/09-alis.png "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/gugup--nervous/09-alis.png"
+          mkdir -p "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/gugup--nervous" && cp worldbox-v25/karakter-registry/karakter/masdum/mimik/gugup--nervous/10-mulut.png "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/gugup--nervous/10-mulut.png"
+          mkdir -p "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/kagum--awe" && cp worldbox-v25/karakter-registry/karakter/masdum/mimik/kagum--awe/08-mata.png "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/kagum--awe/08-mata.png"
+          mkdir -p "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/kagum--awe" && cp worldbox-v25/karakter-registry/karakter/masdum/mimik/kagum--awe/09-alis.png "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/kagum--awe/09-alis.png"
+          mkdir -p "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/kagum--awe" && cp worldbox-v25/karakter-registry/karakter/masdum/mimik/kagum--awe/10-mulut.png "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/kagum--awe/10-mulut.png"
+          mkdir -p "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/kedip--kedip" && cp worldbox-v25/karakter-registry/karakter/masdum/mimik/kedip--kedip/08-mata.png "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/kedip--kedip/08-mata.png"
+          mkdir -p "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/kedip--kedip" && cp worldbox-v25/karakter-registry/karakter/masdum/mimik/kedip--kedip/09-alis.png "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/kedip--kedip/09-alis.png"
+          mkdir -p "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/kedip--kedip" && cp worldbox-v25/karakter-registry/karakter/masdum/mimik/kedip--kedip/10-mulut.png "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/kedip--kedip/10-mulut.png"
+          mkdir -p "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/kesakitan--pained" && cp worldbox-v25/karakter-registry/karakter/masdum/mimik/kesakitan--pained/08-mata.png "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/kesakitan--pained/08-mata.png"
+          mkdir -p "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/kesakitan--pained" && cp worldbox-v25/karakter-registry/karakter/masdum/mimik/kesakitan--pained/09-alis.png "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/kesakitan--pained/09-alis.png"
+          mkdir -p "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/kesakitan--pained" && cp worldbox-v25/karakter-registry/karakter/masdum/mimik/kesakitan--pained/10-mulut.png "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/kesakitan--pained/10-mulut.png"
+          mkdir -p "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/khawatir--worried" && cp worldbox-v25/karakter-registry/karakter/masdum/mimik/khawatir--worried/08-mata.png "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/khawatir--worried/08-mata.png"
+          mkdir -p "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/khawatir--worried" && cp worldbox-v25/karakter-registry/karakter/masdum/mimik/khawatir--worried/09-alis.png "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/khawatir--worried/09-alis.png"
+          mkdir -p "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/khawatir--worried" && cp worldbox-v25/karakter-registry/karakter/masdum/mimik/khawatir--worried/10-mulut.png "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/khawatir--worried/10-mulut.png"
+          mkdir -p "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/senyum-mata-tertutup--smile_closed" && cp worldbox-v25/karakter-registry/karakter/masdum/mimik/senyum-mata-tertutup--smile_closed/08-mata.png "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/senyum-mata-tertutup--smile_closed/08-mata.png"
+          mkdir -p "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/senyum-mata-tertutup--smile_closed" && cp worldbox-v25/karakter-registry/karakter/masdum/mimik/senyum-mata-tertutup--smile_closed/09-alis.png "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/senyum-mata-tertutup--smile_closed/09-alis.png"
+          mkdir -p "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/senyum-mata-tertutup--smile_closed" && cp worldbox-v25/karakter-registry/karakter/masdum/mimik/senyum-mata-tertutup--smile_closed/10-mulut.png "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/senyum-mata-tertutup--smile_closed/10-mulut.png"
+          mkdir -p "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/tekad--determined" && cp worldbox-v25/karakter-registry/karakter/masdum/mimik/tekad--determined/08-mata.png "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/tekad--determined/08-mata.png"
+          mkdir -p "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/tekad--determined" && cp worldbox-v25/karakter-registry/karakter/masdum/mimik/tekad--determined/09-alis.png "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/tekad--determined/09-alis.png"
+          mkdir -p "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/tekad--determined" && cp worldbox-v25/karakter-registry/karakter/masdum/mimik/tekad--determined/10-mulut.png "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/tekad--determined/10-mulut.png"
+          mkdir -p "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/terkejut--shock" && cp worldbox-v25/karakter-registry/karakter/masdum/mimik/terkejut--shock/08-mata.png "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/terkejut--shock/08-mata.png"
+          mkdir -p "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/terkejut--shock" && cp worldbox-v25/karakter-registry/karakter/masdum/mimik/terkejut--shock/09-alis.png "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/terkejut--shock/09-alis.png"
+          mkdir -p "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/terkejut--shock" && cp worldbox-v25/karakter-registry/karakter/masdum/mimik/terkejut--shock/10-mulut.png "$ROOT/v25-landscape/karakter-registry/karakter/masdum/mimik/terkejut--shock/10-mulut.png"
+          mkdir -p "$ROOT/v25-landscape/karakter-registry/karakter/nenek" && cp worldbox-v25/karakter-registry/karakter/nenek/senyum.png "$ROOT/v25-landscape/karakter-registry/karakter/nenek/senyum.png"
+          cp -r worldbox-v25/bases-v24 "$ROOT/v25-landscape/bases-v24"
+          echo 'chunk tanpa adegan samping'
+          python3 "$ROOT/v25-landscape/render_v25.py" chunk ${{ inputs.start || 9408 }} $(( ${{ inputs.end || 10007 }} + 1 )) chunk-gha-v25.mp4
+          N=$(ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of csv=p=0 chunk-gha-v25.mp4)
+          echo "chunk frames=$N"; test "$N" -eq 600
+      - uses: actions/upload-artifact@v4
+        with: {name: worldbox-v25-chunk, path: chunk-gha-v25.mp4}
