@@ -1,0 +1,29 @@
+name: worldbox-v21-chunk
+on:
+  workflow_dispatch:
+    inputs:
+      start: {default: "9408"}
+      end: {default: "10007"}
+  push:
+    paths: ["worldbox-v21/**", ".github/workflows/worldbox-v21-chunk.yml"]
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install pillow numpy scipy && sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-core
+      - name: Render chunk v21 frame 9408-10007 (600 frame)
+        env: {V11_ROOT: "${{ github.workspace }}/worldbox-v21-root"}
+        run: |
+          ROOT="$V11_ROOT"; mkdir -p "$ROOT/v21-landscape/parallel" "$ROOT/v21-landscape/side3d/frames"
+          cp worldbox-v21/*.py worldbox-v21/*.json worldbox-v21/*.txt "$ROOT/v21-landscape/" 2>/dev/null || true
+          cp worldbox-v21/parallel/*.json "$ROOT/v21-landscape/parallel/" 2>/dev/null || true
+          cp -r worldbox-v21/bases-v20 "$ROOT/v21-landscape/bases-v20"
+          echo 'chunk tanpa adegan samping'
+          python3 "$ROOT/v21-landscape/render_v21.py" chunk ${{ inputs.start || 9408 }} $(( ${{ inputs.end || 10007 }} + 1 )) chunk-gha-v21.mp4
+          N=$(ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of csv=p=0 chunk-gha-v21.mp4)
+          echo "chunk frames=$N"; test "$N" -eq 600
+      - uses: actions/upload-artifact@v4
+        with: {name: worldbox-v21-chunk, path: chunk-gha-v21.mp4}
