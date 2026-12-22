@@ -20,7 +20,63 @@ jobs:
           unzip -qo worldbox-v27.zip
           ROOT="$V11_ROOT"; mkdir -p "$ROOT/v27-landscape"
           cp -r worldbox-v27/. "$ROOT/v27-landscape/"
-          echo 'chunk tanpa adegan samping'
+          mkdir -p "$ROOT/v20-landscape/side3d-v20/v15-rumah-owo"
+          ffmpeg -y -v error -i worldbox-v27/side/v15-rumah-owo.mp4 -fps_mode passthrough -start_number 0 "$ROOT/v20-landscape/side3d-v20/v15-rumah-owo/f%05d.png"
+          test "$(ls "$ROOT/v20-landscape/side3d-v20/v15-rumah-owo" | wc -l)" -eq 156 || { echo 'frame segmen v15-rumah-owo tidak lengkap'; exit 1; }
+          mkdir -p "$ROOT/v20-landscape/side3d-v20/v15-persimpangan-pilihan"
+          ffmpeg -y -v error -i worldbox-v27/side/v15-persimpangan-pilihan.mp4 -fps_mode passthrough -start_number 0 "$ROOT/v20-landscape/side3d-v20/v15-persimpangan-pilihan/f%05d.png"
+          test "$(ls "$ROOT/v20-landscape/side3d-v20/v15-persimpangan-pilihan" | wc -l)" -eq 130 || { echo 'frame segmen v15-persimpangan-pilihan tidak lengkap'; exit 1; }
+          mkdir -p "$ROOT/v20-landscape/side3d-v20/v15-dua-kehidupan"
+          ffmpeg -y -v error -i worldbox-v27/side/v15-dua-kehidupan.mp4 -fps_mode passthrough -start_number 0 "$ROOT/v20-landscape/side3d-v20/v15-dua-kehidupan/f%05d.png"
+          test "$(ls "$ROOT/v20-landscape/side3d-v20/v15-dua-kehidupan" | wc -l)" -eq 148 || { echo 'frame segmen v15-dua-kehidupan tidak lengkap'; exit 1; }
+          mkdir -p "$ROOT/v20-landscape/side3d-v20/v15-pos-pesta-vs-cangkul"
+          ffmpeg -y -v error -i worldbox-v27/side/v15-pos-pesta-vs-cangkul.mp4 -fps_mode passthrough -start_number 0 "$ROOT/v20-landscape/side3d-v20/v15-pos-pesta-vs-cangkul/f%05d.png"
+          test "$(ls "$ROOT/v20-landscape/side3d-v20/v15-pos-pesta-vs-cangkul" | wc -l)" -eq 149 || { echo 'frame segmen v15-pos-pesta-vs-cangkul tidak lengkap'; exit 1; }
+          mkdir -p "$ROOT/v20-landscape/side3d-v20/v15-pasar-ibu"
+          ffmpeg -y -v error -i worldbox-v27/side/v15-pasar-ibu.mp4 -fps_mode passthrough -start_number 0 "$ROOT/v20-landscape/side3d-v20/v15-pasar-ibu/f%05d.png"
+          test "$(ls "$ROOT/v20-landscape/side3d-v20/v15-pasar-ibu" | wc -l)" -eq 156 || { echo 'frame segmen v15-pasar-ibu tidak lengkap'; exit 1; }
+          mkdir -p "$ROOT/v20-landscape/side3d-v20/v15-antre-bansos"
+          ffmpeg -y -v error -i worldbox-v27/side/v15-antre-bansos.mp4 -fps_mode passthrough -start_number 0 "$ROOT/v20-landscape/side3d-v20/v15-antre-bansos/f%05d.png"
+          test "$(ls "$ROOT/v20-landscape/side3d-v20/v15-antre-bansos" | wc -l)" -eq 158 || { echo 'frame segmen v15-antre-bansos tidak lengkap'; exit 1; }
+          mkdir -p "$ROOT/v20-landscape/side3d-v20/v15-ladang-panen"
+          ffmpeg -y -v error -i worldbox-v27/side/v15-ladang-panen.mp4 -fps_mode passthrough -start_number 0 "$ROOT/v20-landscape/side3d-v20/v15-ladang-panen/f%05d.png"
+          test "$(ls "$ROOT/v20-landscape/side3d-v20/v15-ladang-panen" | wc -l)" -eq 146 || { echo 'frame segmen v15-ladang-panen tidak lengkap'; exit 1; }
+          mkdir -p "$ROOT/v20-landscape/side3d-v20/v15-sawah-irigasi"
+          ffmpeg -y -v error -i worldbox-v27/side/v15-sawah-irigasi.mp4 -fps_mode passthrough -start_number 0 "$ROOT/v20-landscape/side3d-v20/v15-sawah-irigasi/f%05d.png"
+          test "$(ls "$ROOT/v20-landscape/side3d-v20/v15-sawah-irigasi" | wc -l)" -eq 149 || { echo 'frame segmen v15-sawah-irigasi tidak lengkap'; exit 1; }
+          mkdir -p "$ROOT/v20-landscape/side3d-v20/v20-antre-kas"
+          ffmpeg -y -v error -i worldbox-v27/side/v20-antre-kas.mp4 -fps_mode passthrough -start_number 0 "$ROOT/v20-landscape/side3d-v20/v20-antre-kas/f%05d.png"
+          test "$(ls "$ROOT/v20-landscape/side3d-v20/v20-antre-kas" | wc -l)" -eq 149 || { echo 'frame segmen v20-antre-kas tidak lengkap'; exit 1; }
+          mkdir -p "$ROOT/v20-landscape/side3d-v20/v16-kelas-interior"
+          ffmpeg -y -v error -i worldbox-v27/side/v16-kelas-interior.mp4 -fps_mode passthrough -start_number 0 "$ROOT/v20-landscape/side3d-v20/v16-kelas-interior/f%05d.png"
+          test "$(ls "$ROOT/v20-landscape/side3d-v20/v16-kelas-interior" | wc -l)" -eq 152 || { echo 'frame segmen v16-kelas-interior tidak lengkap'; exit 1; }
+          mkdir -p "$ROOT/v20-landscape/side3d-v20/v15-rumah-banjir"
+          ffmpeg -y -v error -i worldbox-v27/side/v15-rumah-banjir.mp4 -fps_mode passthrough -start_number 0 "$ROOT/v20-landscape/side3d-v20/v15-rumah-banjir/f%05d.png"
+          test "$(ls "$ROOT/v20-landscape/side3d-v20/v15-rumah-banjir" | wc -l)" -eq 176 || { echo 'frame segmen v15-rumah-banjir tidak lengkap'; exit 1; }
+          mkdir -p "$ROOT/v20-landscape/side3d-v20/v16-debat-balai"
+          ffmpeg -y -v error -i worldbox-v27/side/v16-debat-balai.mp4 -fps_mode passthrough -start_number 0 "$ROOT/v20-landscape/side3d-v20/v16-debat-balai/f%05d.png"
+          test "$(ls "$ROOT/v20-landscape/side3d-v20/v16-debat-balai" | wc -l)" -eq 153 || { echo 'frame segmen v16-debat-balai tidak lengkap'; exit 1; }
+          mkdir -p "$ROOT/v20-landscape/side3d-v20/v15-warung-kemas-sayur"
+          ffmpeg -y -v error -i worldbox-v27/side/v15-warung-kemas-sayur.mp4 -fps_mode passthrough -start_number 0 "$ROOT/v20-landscape/side3d-v20/v15-warung-kemas-sayur/f%05d.png"
+          test "$(ls "$ROOT/v20-landscape/side3d-v20/v15-warung-kemas-sayur" | wc -l)" -eq 158 || { echo 'frame segmen v15-warung-kemas-sayur tidak lengkap'; exit 1; }
+          mkdir -p "$ROOT/v20-landscape/side3d-v20/v15-renovasi-rumah"
+          ffmpeg -y -v error -i worldbox-v27/side/v15-renovasi-rumah.mp4 -fps_mode passthrough -start_number 0 "$ROOT/v20-landscape/side3d-v20/v15-renovasi-rumah/f%05d.png"
+          test "$(ls "$ROOT/v20-landscape/side3d-v20/v15-renovasi-rumah" | wc -l)" -eq 157 || { echo 'frame segmen v15-renovasi-rumah tidak lengkap'; exit 1; }
+          mkdir -p "$ROOT/v20-landscape/side3d-v20/v15-pelabuhan-badai"
+          ffmpeg -y -v error -i worldbox-v27/side/v15-pelabuhan-badai.mp4 -fps_mode passthrough -start_number 0 "$ROOT/v20-landscape/side3d-v20/v15-pelabuhan-badai/f%05d.png"
+          test "$(ls "$ROOT/v20-landscape/side3d-v20/v15-pelabuhan-badai" | wc -l)" -eq 158 || { echo 'frame segmen v15-pelabuhan-badai tidak lengkap'; exit 1; }
+          mkdir -p "$ROOT/v20-landscape/side3d-v20/v20-antre-cemas"
+          ffmpeg -y -v error -i worldbox-v27/side/v20-antre-cemas.mp4 -fps_mode passthrough -start_number 0 "$ROOT/v20-landscape/side3d-v20/v20-antre-cemas/f%05d.png"
+          test "$(ls "$ROOT/v20-landscape/side3d-v20/v20-antre-cemas" | wc -l)" -eq 156 || { echo 'frame segmen v20-antre-cemas tidak lengkap'; exit 1; }
+          mkdir -p "$ROOT/v20-landscape/side3d-v20/v15-koperasi-owo17"
+          ffmpeg -y -v error -i worldbox-v27/side/v15-koperasi-owo17.mp4 -fps_mode passthrough -start_number 0 "$ROOT/v20-landscape/side3d-v20/v15-koperasi-owo17/f%05d.png"
+          test "$(ls "$ROOT/v20-landscape/side3d-v20/v15-koperasi-owo17" | wc -l)" -eq 149 || { echo 'frame segmen v15-koperasi-owo17 tidak lengkap'; exit 1; }
+          mkdir -p "$ROOT/v20-landscape/side3d-v20/v20-vonnis-owo"
+          ffmpeg -y -v error -i worldbox-v27/side/v20-vonnis-owo.mp4 -fps_mode passthrough -start_number 0 "$ROOT/v20-landscape/side3d-v20/v20-vonnis-owo/f%05d.png"
+          test "$(ls "$ROOT/v20-landscape/side3d-v20/v20-vonnis-owo" | wc -l)" -eq 158 || { echo 'frame segmen v20-vonnis-owo tidak lengkap'; exit 1; }
+          mkdir -p "$ROOT/v20-landscape/side3d-v20/v16-warung-interior"
+          ffmpeg -y -v error -i worldbox-v27/side/v16-warung-interior.mp4 -fps_mode passthrough -start_number 0 "$ROOT/v20-landscape/side3d-v20/v16-warung-interior/f%05d.png"
+          test "$(ls "$ROOT/v20-landscape/side3d-v20/v16-warung-interior" | wc -l)" -eq 158 || { echo 'frame segmen v16-warung-interior tidak lengkap'; exit 1; }
           python3 "$ROOT/v27-landscape/render_v27.py" chunk ${{ inputs.start || 9408 }} $(( ${{ inputs.end || 10007 }} + 1 )) chunk-gha-v27.mp4
           N=$(ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of csv=p=0 chunk-gha-v27.mp4)
           echo "chunk frames=$N"; test "$N" -eq 600
