@@ -1,0 +1,4693 @@
+{
+ "version": "v19-hud-beatplan (dari v18-swarm5-beatplan; timing/mode/toast identik, jadwal HUD diperbaiki)",
+ "timebase": "alignment-v16 final (481,8 dtk); t0/t1/hud.window absolut, JANGAN di-remap lagi oleh renderer",
+ "aturan_hud": "Satu lapis data HUD per beat (hud.layer: hook/verdict/card/toast/strip/chip/none) di hud.window beat-nya sendiri (utuh di dalam beat, toast tidak menyeberang) + subtitle (mati hanya di hook) = maks 2 lapis teks (subtitle + 1). Chip tahun (pill) slot kiri band atas (8,3,188,43), disjoint dari chip Owo tengah (390,3,570,43) dan rail Owo: overlap chip 0 walau pill dan wajah Owo tampil bersamaan (beat 71/72/74/76/77). Wajah Owo wajah-saja sepanjang beat anchor (hud.owo_window, owo_label_allowed=false; draw_owo_chip/draw_owo_card hud_v19 show_label=False default), tidak dihitung lapis teks. Pill hanya layer chip & bukan samping, tidak bersama lapis data lain. Label peta dimatikan selama hud.suppress_map_labels. Dispatch kartu dari hud.card.kind / card_kind, BUKAN indeks beat; mode 'card' hanya vonis kepuasan. Renderer wajib memakai hud_v19 + beatplan ini (bukan hud_v18/beatplan-v18).",
+ "hud_geometry": {
+  "frame": [
+   960,
+   540
+  ],
+  "pill": [
+   8,
+   3,
+   188,
+   43
+  ],
+  "owo_chip": [
+   390,
+   3,
+   570,
+   43
+  ],
+  "owo_rail_kiri": [
+   8,
+   266,
+   148,
+   454
+  ],
+  "owo_rail_kanan": [
+   812,
+   266,
+   952,
+   454
+  ],
+  "chip_kiri": [
+   8,
+   3,
+   334,
+   43
+  ],
+  "chip_kanan": [
+   626,
+   3,
+   952,
+   43
+  ],
+  "chip_vs": [
+   452,
+   3,
+   508,
+   43
+  ],
+  "subtitle": [
+   0,
+   476,
+   960,
+   540
+  ]
+ },
+ "metrics_v19": {
+  "total_dur": 481.8,
+  "beats": 79,
+  "partition_kontigu": true,
+  "median_beat_dtk": 6.438,
+  "beat_terpanjang_dtk": 9.406,
+  "beat_le5_pct": 24.1,
+  "samping_beat": 22,
+  "samping_dtk": 141.193,
+  "samping_pct": 29.31,
+  "samping_median_dtk": 6.502,
+  "transisi_dtk": 31.2,
+  "transisi_pct": 6.48,
+  "toast": 11,
+  "strip": 2,
+  "kartu_vonis": [
+   41,
+   70
+  ],
+  "kartu_non_vonis": [
+   63,
+   78
+  ],
+  "mode_card_beat": [
+   41,
+   70
+  ],
+  "lapis_teks_maks": 2,
+  "durasi_3_lapis_teks_dtk": 0.0,
+  "overlap_chip_hud_dtk": 0.0,
+  "toast_menyeberangi_beat": 0,
+  "toast_margin_min_dtk": 0.404,
+  "beat_anchor_owo": [
+   70,
+   71,
+   72,
+   74,
+   76,
+   77,
+   78
+  ],
+  "beat_chip_dengan_owo": [
+   71,
+   72,
+   74,
+   76,
+   77
+  ],
+  "owo_label_allowed_beat": []
+ },
+ "metrics_v18_pembanding": {
+  "overlap_chip_hud_dtk": 15.2,
+  "overlap_beat": [
+   71,
+   74,
+   77
+  ],
+  "lapis_teks_maks": 3,
+  "durasi_3_lapis_teks_dtk": 10.9,
+  "lapis_3_beat": [
+   72,
+   76
+  ],
+  "toast_menyeberangi_beat": 0,
+  "sumber": "qa-angka-v18.md"
+ },
+ "metrics_v17_pembanding": {
+  "beats": 81,
+  "median_beat_dtk": 6.35,
+  "samping_pct_final": 29.31,
+  "transisi_pct": 6.9,
+  "toast_menyeberangi_beat": 7,
+  "kartu_ditimpa_vonis": [
+   64,
+   80
+  ],
+  "lapis_teks_maks": 3
+ },
+ "beats": [
+  {
+   "t0": 0.0,
+   "t1": 2.931,
+   "dur": 2.931,
+   "line": 1,
+   "lines": [
+    1
+   ],
+   "sentence_idx": [
+    0,
+    1
+   ],
+   "mode": "single-left",
+   "divider_dx": 960,
+   "focus": [
+    900,
+    675
+   ],
+   "focus_label": "pulau",
+   "zoomW": 1500,
+   "side_seg": null,
+   "face_present": true,
+   "owo_present": true,
+   "year": 0,
+   "label": "HOOK: Wowo vs Wiwi berhadapan + satu pulau utuh, BANSOS vs INFRASTRUKTUR 10 tahun",
+   "narration_line": "Bayangkan dua pulau yang sama persis. Tanahnya sama, desanya sama, uangnya pun sama. Yang beda cuma satu: cara pemimpinnya membelanjakan anggaran, selama sepuluh tahun.",
+   "orig_beat": 1,
+   "face_layer": null,
+   "change_v17": null,
+   "v17_beat": [
+    1
+   ],
+   "beat": 1,
+   "change_v18": null,
+   "transition_s_in": 0.0,
+   "hud": {
+    "layer": "hook",
+    "window": [
+     0.0,
+     2.581
+    ],
+    "chip_allowed": false,
+    "subtitle_allowed": false,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": true,
+    "text_layers_max": 1,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": false
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 2.931,
+   "t1": 7.391,
+   "dur": 4.46,
+   "line": 1,
+   "lines": [
+    1
+   ],
+   "sentence_idx": [
+    1,
+    2
+   ],
+   "mode": "split",
+   "divider_dx": 480,
+   "focus": [
+    900,
+    675
+   ],
+   "focus_label": "pulau",
+   "zoomW": 1500,
+   "side_seg": null,
+   "face_present": false,
+   "owo_present": false,
+   "year": 0,
+   "label": "Dua pulau identik persis: tanah, desa, uang sama (tahun 0 cermin)",
+   "narration_line": "Bayangkan dua pulau yang sama persis. Tanahnya sama, desanya sama, uangnya pun sama. Yang beda cuma satu: cara pemimpinnya membelanjakan anggaran, selama sepuluh tahun.",
+   "orig_beat": 2,
+   "face_layer": null,
+   "change_v17": null,
+   "v17_beat": [
+    2
+   ],
+   "beat": 2,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "chip",
+    "window": [
+     3.381,
+     7.041
+    ],
+    "chip_allowed": true,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": false,
+    "text_layers_max": 2,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": true
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 7.391,
+   "t1": 14.139,
+   "dur": 6.748,
+   "line": 1,
+   "lines": [
+    1
+   ],
+   "sentence_idx": [
+    2
+   ],
+   "mode": "single-right",
+   "divider_dx": 0,
+   "focus": [
+    620,
+    700
+   ],
+   "focus_label": "balai",
+   "zoomW": 900,
+   "side_seg": null,
+   "face_present": false,
+   "owo_present": false,
+   "year": 0,
+   "label": "ESTABLISHING pulau tunggal: yang beda cuma cara belanja anggaran 10 tahun",
+   "narration_line": "Bayangkan dua pulau yang sama persis. Tanahnya sama, desanya sama, uangnya pun sama. Yang beda cuma satu: cara pemimpinnya membelanjakan anggaran, selama sepuluh tahun.",
+   "orig_beat": 3,
+   "face_layer": null,
+   "change_v17": null,
+   "v17_beat": [
+    3
+   ],
+   "beat": 3,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "chip",
+    "window": [
+     7.841,
+     13.789
+    ],
+    "chip_allowed": true,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": false,
+    "text_layers_max": 2,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": true
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 14.139,
+   "t1": 20.645,
+   "dur": 6.506,
+   "line": 1,
+   "lines": [
+    1,
+    2
+   ],
+   "sentence_idx": [
+    2,
+    3,
+    4
+   ],
+   "mode": "side",
+   "divider_dx": null,
+   "focus": [
+    620,
+    760
+   ],
+   "focus_label": "desa_owo",
+   "zoomW": null,
+   "side_seg": "v15-rumah-owo",
+   "face_present": true,
+   "owo_present": true,
+   "year": 0,
+   "label": "Kenalkan Owo 7 tahun + ibu di rumah kayu (wajah pertama)",
+   "narration_line": "Bayangkan dua pulau yang sama persis. Tanahnya sama, desanya sama, uangnya pun sama. Yang beda cuma satu: cara pemimpinnya membelanjakan anggaran, selama sepuluh tahun.",
+   "orig_beat": 4,
+   "face_layer": "side-scene",
+   "change_v17": null,
+   "v17_beat": [
+    4
+   ],
+   "beat": 4,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "none",
+    "window": null,
+    "chip_allowed": false,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": false,
+    "text_layers_max": 1,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": false
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 20.645,
+   "t1": 27.014,
+   "dur": 6.369,
+   "line": 2,
+   "lines": [
+    2
+   ],
+   "sentence_idx": [
+    4,
+    5
+   ],
+   "mode": "split",
+   "divider_dx": 480,
+   "focus": [
+    620,
+    760
+   ],
+   "focus_label": "desa_owo",
+   "zoomW": 760,
+   "side_seg": null,
+   "face_present": false,
+   "owo_present": false,
+   "year": 0,
+   "label": "Satu anak, dua masa depan: rumah sama di dua pulau",
+   "narration_line": "Kenalkan Owo, umur tujuh tahun. Dia tinggal di kedua pulau itu sekaligus, bersama ibunya, di rumah kayu yang sama, di desa yang sama. Satu anak, dua masa depan.",
+   "orig_beat": 5,
+   "face_layer": null,
+   "change_v17": null,
+   "v17_beat": [
+    5
+   ],
+   "beat": 5,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "chip",
+    "window": [
+     21.095,
+     26.664
+    ],
+    "chip_allowed": true,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": false,
+    "text_layers_max": 2,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": true
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 27.014,
+   "t1": 30.057,
+   "dur": 3.043,
+   "line": 2,
+   "lines": [
+    2,
+    3
+   ],
+   "sentence_idx": [
+    5,
+    6
+   ],
+   "mode": "zoom-left",
+   "divider_dx": 640,
+   "focus": [
+    620,
+    700
+   ],
+   "focus_label": "balai",
+   "zoomW": 820,
+   "side_seg": null,
+   "face_present": false,
+   "owo_present": false,
+   "year": 0,
+   "label": "Dua calon pemimpin berdiri di balai desa",
+   "narration_line": "Kenalkan Owo, umur tujuh tahun. Dia tinggal di kedua pulau itu sekaligus, bersama ibunya, di rumah kayu yang sama, di desa yang sama. Satu anak, dua masa depan.",
+   "orig_beat": 6,
+   "face_layer": null,
+   "change_v17": null,
+   "v17_beat": [
+    6
+   ],
+   "beat": 6,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "chip",
+    "window": [
+     27.464,
+     29.707
+    ],
+    "chip_allowed": true,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": false,
+    "text_layers_max": 2,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": true
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 30.057,
+   "t1": 36.651,
+   "dur": 6.594,
+   "line": 3,
+   "lines": [
+    3
+   ],
+   "sentence_idx": [
+    6,
+    7,
+    8
+   ],
+   "mode": "side",
+   "divider_dx": null,
+   "focus": [
+    620,
+    700
+   ],
+   "focus_label": "balai",
+   "zoomW": null,
+   "side_seg": "v15-pemilu-awal-wowo-wiwi",
+   "face_present": true,
+   "owo_present": true,
+   "year": 0,
+   "label": "PEMILU AWAL perkenalan: Wowo janji bantuan tiap bulan, Wiwi janji jalan+jembatan+irigasi | v17: Owo 7 + ibu penonton berlabel di barisan warga",
+   "narration_line": "Sebelum mulai, dua calon pemimpin berdiri di balai desa. Wowo berjanji membagikan bantuan setiap bulan. Wiwi berjanji membangun jalan, jembatan, dan irigasi. Lalu dua pulau itu berpisah jalan.",
+   "orig_beat": 7,
+   "face_layer": "side-scene",
+   "change_v17": "trim ekor samping ke 6.60 dtk (dana halte-aspal)",
+   "v17_beat": [
+    7
+   ],
+   "beat": 7,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "none",
+    "window": null,
+    "chip_allowed": false,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": false,
+    "text_layers_max": 1,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": false
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 36.651,
+   "t1": 41.536,
+   "dur": 4.885,
+   "line": 3,
+   "lines": [
+    3
+   ],
+   "sentence_idx": [
+    8,
+    9
+   ],
+   "mode": "split",
+   "divider_dx": 480,
+   "focus": [
+    900,
+    675
+   ],
+   "focus_label": "pulau",
+   "zoomW": 1400,
+   "side_seg": null,
+   "face_present": false,
+   "owo_present": false,
+   "year": 0,
+   "label": "Dua pulau berpisah jalan",
+   "narration_line": "Sebelum mulai, dua calon pemimpin berdiri di balai desa. Wowo berjanji membagikan bantuan setiap bulan. Wiwi berjanji membangun jalan, jembatan, dan irigasi. Lalu dua pulau itu berpisah jalan.",
+   "orig_beat": 8,
+   "face_layer": null,
+   "change_v17": "memanjang menyerap trim beat samping sebelumnya",
+   "v17_beat": [
+    8
+   ],
+   "beat": 8,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "chip",
+    "window": [
+     37.101,
+     41.186
+    ],
+    "chip_allowed": true,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": false,
+    "text_layers_max": 2,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": true
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 41.536,
+   "t1": 49.349,
+   "dur": 7.813,
+   "line": 3,
+   "lines": [
+    3,
+    4
+   ],
+   "sentence_idx": [
+    9,
+    10,
+    11
+   ],
+   "mode": "zoom-left",
+   "divider_dx": 640,
+   "focus": [
+    700,
+    820
+   ],
+   "focus_label": "antre",
+   "zoomW": 800,
+   "side_seg": null,
+   "face_present": false,
+   "owo_present": false,
+   "year": 0,
+   "label": "Kiri: 75% anggaran dibagikan langsung sebagai bansos",
+   "narration_line": "Sebelum mulai, dua calon pemimpin berdiri di balai desa. Wowo berjanji membagikan bantuan setiap bulan. Wiwi berjanji membangun jalan, jembatan, dan irigasi. Lalu dua pulau itu berpisah jalan.",
+   "orig_beat": 9,
+   "face_layer": null,
+   "change_v17": null,
+   "v17_beat": [
+    9
+   ],
+   "beat": 9,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "toast",
+    "window": [
+     42.436,
+     46.036
+    ],
+    "chip_allowed": false,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": true,
+    "toast": {
+     "side": 0,
+     "icon": "sack",
+     "label": "BANSOS 75%",
+     "delta": "dari anggaran",
+     "sub": "sembako tiap bulan",
+     "narration_line": 3
+    },
+    "text_layers_max": 2,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": false
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 49.349,
+   "t1": 56.457,
+   "dur": 7.108,
+   "line": 4,
+   "lines": [
+    4,
+    5
+   ],
+   "sentence_idx": [
+    11,
+    12
+   ],
+   "mode": "split",
+   "divider_dx": 480,
+   "focus": [
+    800,
+    850
+   ],
+   "focus_label": "jalan",
+   "zoomW": 1000,
+   "side_seg": null,
+   "face_present": false,
+   "owo_present": false,
+   "year": 0,
+   "label": "Kiri sembako datang, dapur mengepul vs kanan uang ditanam jadi jalan",
+   "narration_line": "Di pulau kiri, tujuh puluh lima persen anggaran dibagikan langsung sebagai bansos. Sembako datang tiap bulan, dapur mengepul, dan semua orang memuji pemimpinnya.",
+   "orig_beat": 10,
+   "face_layer": null,
+   "change_v17": null,
+   "v17_beat": [
+    10
+   ],
+   "beat": 10,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "chip",
+    "window": [
+     49.799,
+     56.107
+    ],
+    "chip_allowed": true,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": false,
+    "text_layers_max": 2,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": true
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 56.457,
+   "t1": 64.628,
+   "dur": 8.171,
+   "line": 5,
+   "lines": [
+    5
+   ],
+   "sentence_idx": [
+    12,
+    13,
+    14
+   ],
+   "mode": "zoom-right",
+   "divider_dx": 320,
+   "focus": [
+    800,
+    850
+   ],
+   "focus_label": "jalan",
+   "zoomW": 800,
+   "side_seg": null,
+   "face_present": false,
+   "owo_present": false,
+   "year": 0,
+   "label": "Kanan: tidak ada sembako gratis, rakyat disuruh menunggu",
+   "narration_line": "Di pulau kanan, uang yang sama ditanam jadi jalan, jembatan, dan irigasi. Tidak ada sembako gratis. Rakyat disuruh menunggu, dan menunggu itu tidak enak,.",
+   "orig_beat": 11,
+   "face_layer": null,
+   "change_v17": null,
+   "v17_beat": [
+    11
+   ],
+   "beat": 11,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "toast",
+    "window": [
+     57.357,
+     60.957
+    ],
+    "chip_allowed": false,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": true,
+    "toast": {
+     "side": 1,
+     "icon": "road",
+     "label": "INFRASTRUKTUR 75%",
+     "delta": "dari anggaran",
+     "sub": "jalan, jembatan, irigasi",
+     "narration_line": 5
+    },
+    "text_layers_max": 2,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": false
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 64.628,
+   "t1": 70.831,
+   "dur": 6.203,
+   "line": 5,
+   "lines": [
+    5,
+    6
+   ],
+   "sentence_idx": [
+    14,
+    15
+   ],
+   "mode": "side",
+   "divider_dx": null,
+   "focus": [
+    700,
+    820
+   ],
+   "focus_label": "antre",
+   "zoomW": null,
+   "side_seg": "v15-pos-pesta-vs-cangkul",
+   "face_present": true,
+   "owo_present": true,
+   "year": 0,
+   "label": "Bulan pertama kiri seperti pesta: antre rapi, karung beras, warung ramai",
+   "narration_line": "Di pulau kanan, uang yang sama ditanam jadi jalan, jembatan, dan irigasi. Tidak ada sembako gratis. Rakyat disuruh menunggu, dan menunggu itu tidak enak,.",
+   "orig_beat": 12,
+   "face_layer": "side-scene",
+   "change_v17": "trim ekor samping ke 6.19 dtk (dana halte-aspal)",
+   "v17_beat": [
+    12
+   ],
+   "beat": 12,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "none",
+    "window": null,
+    "chip_allowed": false,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": false,
+    "text_layers_max": 1,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": false
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 70.831,
+   "t1": 78.143,
+   "dur": 7.312,
+   "line": 6,
+   "lines": [
+    6
+   ],
+   "sentence_idx": [
+    15,
+    16
+   ],
+   "mode": "zoom-right",
+   "divider_dx": 320,
+   "focus": [
+    800,
+    850
+   ],
+   "focus_label": "jalan",
+   "zoomW": 760,
+   "side_seg": null,
+   "face_present": false,
+   "owo_present": false,
+   "year": 0,
+   "label": "Kanan suara cangkul: warga bertanya kapan jalannya selesai",
+   "narration_line": "Bulan-bulan pertama, pulau kiri terasa seperti pesta: antrean rapi, karung beras pulang, warung ramai. Di kanan terdengar suara cangkul dan warga bertanya: kapan jalannya selesai?",
+   "orig_beat": 13,
+   "face_layer": null,
+   "change_v17": "memanjang menyerap trim beat samping sebelumnya",
+   "v17_beat": [
+    13
+   ],
+   "beat": 13,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "chip",
+    "window": [
+     71.281,
+     77.793
+    ],
+    "chip_allowed": true,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": false,
+    "text_layers_max": 2,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": true
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 78.143,
+   "t1": 81.921,
+   "dur": 3.778,
+   "line": 6,
+   "lines": [
+    6,
+    7
+   ],
+   "sentence_idx": [
+    16,
+    17,
+    18
+   ],
+   "mode": "split",
+   "divider_dx": 480,
+   "focus": [
+    900,
+    675
+   ],
+   "focus_label": "pulau",
+   "zoomW": 1300,
+   "side_seg": null,
+   "face_present": false,
+   "owo_present": false,
+   "year": 0,
+   "label": "Tahun pertama selesai, pulau kiri menang telak",
+   "narration_line": "Bulan-bulan pertama, pulau kiri terasa seperti pesta: antrean rapi, karung beras pulang, warung ramai. Di kanan terdengar suara cangkul dan warga bertanya: kapan jalannya selesai?",
+   "orig_beat": 14,
+   "face_layer": null,
+   "change_v17": null,
+   "v17_beat": [
+    14
+   ],
+   "beat": 14,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "chip",
+    "window": [
+     78.593,
+     81.571
+    ],
+    "chip_allowed": true,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": false,
+    "text_layers_max": 2,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": true
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 81.921,
+   "t1": 87.449,
+   "dur": 5.528,
+   "line": 7,
+   "lines": [
+    7
+   ],
+   "sentence_idx": [
+    18
+   ],
+   "mode": "split",
+   "divider_dx": null,
+   "focus": [
+    1010,
+    1075
+   ],
+   "focus_label": "kota",
+   "zoomW": null,
+   "side_seg": null,
+   "face_present": false,
+   "owo_present": false,
+   "year": 1,
+   "label": "KARTU 1 metrik: kepuasan kiri 78% vs kanan 57%",
+   "narration_line": "Tahun pertama selesai, pulau kiri menang telak. Kepuasan rakyatnya tujuh puluh delapan persen, pulau kanan cuma lima puluh tujuh. Owo kiri pulang membawa beras, Owo kanan pulang lewat jalan becek.",
+   "orig_beat": 15,
+   "face_layer": null,
+   "change_v17": null,
+   "card_kind": "toast",
+   "v17_beat": [
+    15
+   ],
+   "beat": 15,
+   "change_v18": "mode card->split: kepuasan th ini toast saja (card_kind=toast), bukan kartu/vonis",
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "toast",
+    "window": [
+     82.821,
+     86.421
+    ],
+    "chip_allowed": false,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": true,
+    "toast": {
+     "side": 0,
+     "icon": "heart",
+     "label": "KEPUASAN TAHUN 1",
+     "delta": "78% vs 57%",
+     "sub": "kiri menang telak",
+     "narration_line": 7
+    },
+    "text_layers_max": 2,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": false
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 87.449,
+   "t1": 93.611,
+   "dur": 6.162,
+   "line": 7,
+   "lines": [
+    7,
+    8
+   ],
+   "sentence_idx": [
+    18,
+    19,
+    20
+   ],
+   "mode": "side",
+   "divider_dx": null,
+   "focus": [
+    620,
+    760
+   ],
+   "focus_label": "desa_owo",
+   "zoomW": null,
+   "side_seg": "v15-dua-kehidupan",
+   "face_present": true,
+   "owo_present": true,
+   "year": 1,
+   "label": "Owo kiri pulang bawa beras, Owo kanan pulang lewat jalan becek",
+   "narration_line": "Tahun pertama selesai, pulau kiri menang telak. Kepuasan rakyatnya tujuh puluh delapan persen, pulau kanan cuma lima puluh tujuh. Owo kiri pulang membawa beras, Owo kanan pulang lewat jalan becek.",
+   "orig_beat": 16,
+   "face_layer": "side-scene",
+   "change_v17": "trim ekor samping ke 6.19 dtk (dana halte-aspal)",
+   "v17_beat": [
+    16
+   ],
+   "beat": 16,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "none",
+    "window": null,
+    "chip_allowed": false,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": false,
+    "text_layers_max": 1,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": false
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 93.611,
+   "t1": 100.049,
+   "dur": 6.438,
+   "line": 8,
+   "lines": [
+    8
+   ],
+   "sentence_idx": [
+    20,
+    21,
+    22
+   ],
+   "mode": "zoom-left",
+   "divider_dx": 640,
+   "focus": [
+    1010,
+    1035
+   ],
+   "focus_label": "pasar",
+   "zoomW": 760,
+   "side_seg": null,
+   "face_present": false,
+   "owo_present": false,
+   "year": 1,
+   "label": "Tapi dengarkan: di kiri harga mulai naik diam-diam",
+   "narration_line": "Tapi dengarkan baik-baik. Di pulau kiri, harga mulai naik diam-diam. Beras bantuan memang gratis, tapi cabai, minyak, dan ongkos angkut makin mahal, karena jalan rusak tidak pernah jadi murah.",
+   "orig_beat": 17,
+   "face_layer": null,
+   "change_v17": "memanjang menyerap trim beat samping sebelumnya",
+   "v17_beat": [
+    17
+   ],
+   "beat": 17,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "toast",
+    "window": [
+     94.511,
+     98.111
+    ],
+    "chip_allowed": false,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": true,
+    "toast": {
+     "side": 0,
+     "icon": "chart",
+     "label": "HARGA PASAR NAIK",
+     "delta": null,
+     "sub": "ongkos angkut makin mahal",
+     "narration_line": 8
+    },
+    "text_layers_max": 2,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": false
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 100.049,
+   "t1": 106.621,
+   "dur": 6.572,
+   "line": 8,
+   "lines": [
+    8
+   ],
+   "sentence_idx": [
+    22
+   ],
+   "mode": "zoom-left",
+   "divider_dx": 640,
+   "focus": [
+    1010,
+    1035
+   ],
+   "focus_label": "pasar",
+   "zoomW": 700,
+   "side_seg": null,
+   "face_present": false,
+   "owo_present": false,
+   "year": 1,
+   "label": "Cabai, minyak, ongkos angkut makin mahal karena jalan rusak",
+   "narration_line": "Tapi dengarkan baik-baik. Di pulau kiri, harga mulai naik diam-diam. Beras bantuan memang gratis, tapi cabai, minyak, dan ongkos angkut makin mahal, karena jalan rusak tidak pernah jadi murah.",
+   "orig_beat": 18,
+   "face_layer": null,
+   "change_v17": null,
+   "v17_beat": [
+    18
+   ],
+   "beat": 18,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "chip",
+    "window": [
+     100.499,
+     106.271
+    ],
+    "chip_allowed": true,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": false,
+    "text_layers_max": 2,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": true
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 106.621,
+   "t1": 113.121,
+   "dur": 6.5,
+   "line": 8,
+   "lines": [
+    8,
+    9
+   ],
+   "sentence_idx": [
+    22,
+    23,
+    24
+   ],
+   "mode": "side",
+   "divider_dx": null,
+   "focus": [
+    1010,
+    1035
+   ],
+   "focus_label": "pasar",
+   "zoomW": null,
+   "side_seg": "v15-pasar-ibu",
+   "face_present": true,
+   "owo_present": true,
+   "year": 1,
+   "label": "Ibu Owo di pasar: uang seminggu sekarang habis 4 hari",
+   "narration_line": "Tapi dengarkan baik-baik. Di pulau kiri, harga mulai naik diam-diam. Beras bantuan memang gratis, tapi cabai, minyak, dan ongkos angkut makin mahal, karena jalan rusak tidak pernah jadi murah.",
+   "orig_beat": 19,
+   "face_layer": "side-scene",
+   "change_v17": null,
+   "v17_beat": [
+    19
+   ],
+   "beat": 19,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "none",
+    "window": null,
+    "chip_allowed": false,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": false,
+    "text_layers_max": 1,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": false
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 113.121,
+   "t1": 120.795,
+   "dur": 7.674,
+   "line": 9,
+   "lines": [
+    9,
+    10
+   ],
+   "sentence_idx": [
+    24,
+    25,
+    26
+   ],
+   "mode": "zoom-left",
+   "divider_dx": 640,
+   "focus": [
+    1010,
+    1035
+   ],
+   "focus_label": "pasar",
+   "zoomW": 820,
+   "side_seg": null,
+   "face_present": false,
+   "owo_present": false,
+   "year": 1,
+   "label": "Bantuan tetap datang, nilainya menyusut seperti es di matahari",
+   "narration_line": "Ibu Owo merasakannya di pasar. Uang yang dulu cukup untuk seminggu, sekarang habis dalam empat hari. Bantuannya tetap datang, tetapi nilainya menyusut sedikit demi sedikit, seperti es di bawah matahari.",
+   "orig_beat": 20,
+   "face_layer": null,
+   "change_v17": null,
+   "v17_beat": [
+    20
+   ],
+   "beat": 20,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "chip",
+    "window": [
+     113.571,
+     120.445
+    ],
+    "chip_allowed": true,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": false,
+    "text_layers_max": 2,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": true
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 120.795,
+   "t1": 127.369,
+   "dur": 6.574,
+   "line": 10,
+   "lines": [
+    10
+   ],
+   "sentence_idx": [
+    26,
+    27
+   ],
+   "mode": "side",
+   "divider_dx": null,
+   "focus": [
+    700,
+    820
+   ],
+   "focus_label": "antre",
+   "zoomW": null,
+   "side_seg": "v15-antre-bansos",
+   "face_present": true,
+   "owo_present": true,
+   "year": 2,
+   "label": "Tahun kedua antrean bansos makin panjang, Owo 9 tahun bertanya",
+   "narration_line": "Tahun kedua, antrean bansos makin panjang. Sebagian bantuan salah sasaran, sebagian susut di jalan lumpur. Owo yang kini sembilan tahun mulai bertanya, kenapa bantuan datang, tapi hidup tidak terasa lebih ringan?",
+   "orig_beat": 21,
+   "face_layer": "side-scene",
+   "change_v17": null,
+   "v17_beat": [
+    21
+   ],
+   "beat": 21,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "none",
+    "window": null,
+    "chip_allowed": false,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": false,
+    "text_layers_max": 1,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": false
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 127.369,
+   "t1": 136.775,
+   "dur": 9.406,
+   "line": 10,
+   "lines": [
+    10,
+    11
+   ],
+   "sentence_idx": [
+    27,
+    28,
+    29
+   ],
+   "mode": "zoom-left",
+   "divider_dx": 640,
+   "focus": [
+    800,
+    850
+   ],
+   "focus_label": "jalan",
+   "zoomW": 900,
+   "side_seg": null,
+   "face_present": false,
+   "owo_present": false,
+   "year": 2,
+   "label": "Sebagian bantuan salah sasaran, sebagian susut di jalan lumpur",
+   "narration_line": "Tahun kedua, antrean bansos makin panjang. Sebagian bantuan salah sasaran, sebagian susut di jalan lumpur. Owo yang kini sembilan tahun mulai bertanya, kenapa bantuan datang, tapi hidup tidak terasa lebih ringan?",
+   "orig_beat": 22,
+   "face_layer": null,
+   "change_v17": null,
+   "v17_beat": [
+    22
+   ],
+   "beat": 22,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "strip",
+    "window": [
+     128.269,
+     131.769
+    ],
+    "chip_allowed": false,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": true,
+    "strip": {
+     "year": 2
+    },
+    "text_layers_max": 2,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": false
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 136.775,
+   "t1": 141.939,
+   "dur": 5.164,
+   "line": 11,
+   "lines": [
+    11
+   ],
+   "sentence_idx": [
+    29,
+    30
+   ],
+   "mode": "zoom-right",
+   "divider_dx": 320,
+   "focus": [
+    905,
+    545
+   ],
+   "focus_label": "desa2",
+   "zoomW": 800,
+   "side_seg": null,
+   "face_present": false,
+   "owo_present": false,
+   "year": 2,
+   "label": "Kanan: desa pertama terhubung jalan aspal",
+   "narration_line": "Sementara di pulau kanan, desa pertama akhirnya terhubung jalan aspal. Truk sayur yang dulu terjebak lumpur sekarang lewat tiap pagi. Harga di pasar turun, petani mulai berani menanam lebih banyak.",
+   "orig_beat": 23,
+   "face_layer": null,
+   "change_v17": null,
+   "v17_beat": [
+    23
+   ],
+   "beat": 23,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "toast",
+    "window": [
+     137.675,
+     141.275
+    ],
+    "chip_allowed": false,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": true,
+    "toast": {
+     "side": 1,
+     "icon": "road",
+     "label": "ASPAL PERTAMA",
+     "delta": "+1 desa",
+     "sub": "truk sayur tiap pagi",
+     "narration_line": 11
+    },
+    "text_layers_max": 2,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": false
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 141.939,
+   "t1": 148.025,
+   "dur": 6.086,
+   "line": 11,
+   "lines": [
+    11
+   ],
+   "sentence_idx": [
+    30,
+    31
+   ],
+   "mode": "side",
+   "divider_dx": null,
+   "focus": [
+    980,
+    700
+   ],
+   "focus_label": "ladang",
+   "zoomW": null,
+   "side_seg": "v15-ladang-panen",
+   "face_present": true,
+   "owo_present": true,
+   "year": 2,
+   "label": "Truk sayur lewat tiap pagi, petani berani menanam lebih banyak",
+   "narration_line": "Sementara di pulau kanan, desa pertama akhirnya terhubung jalan aspal. Truk sayur yang dulu terjebak lumpur sekarang lewat tiap pagi. Harga di pasar turun, petani mulai berani menanam lebih banyak.",
+   "orig_beat": 24,
+   "face_layer": "side-scene",
+   "change_v17": "trim ekor samping ke 6.19 dtk (dana halte-aspal)",
+   "v17_beat": [
+    24
+   ],
+   "beat": 24,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "none",
+    "window": null,
+    "chip_allowed": false,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": false,
+    "text_layers_max": 1,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": false
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 148.025,
+   "t1": 153.289,
+   "dur": 5.264,
+   "line": 11,
+   "lines": [
+    11,
+    12
+   ],
+   "sentence_idx": [
+    31,
+    32,
+    33
+   ],
+   "mode": "zoom-right",
+   "divider_dx": 320,
+   "focus": [
+    1010,
+    1075
+   ],
+   "focus_label": "kota",
+   "zoomW": 900,
+   "side_seg": null,
+   "face_present": false,
+   "owo_present": false,
+   "year": 2,
+   "label": "Petani bawa panen sendiri ke kota, ongkos tinggal di kantong keluarga",
+   "narration_line": "Sementara di pulau kanan, desa pertama akhirnya terhubung jalan aspal. Truk sayur yang dulu terjebak lumpur sekarang lewat tiap pagi. Harga di pasar turun, petani mulai berani menanam lebih banyak.",
+   "orig_beat": 25,
+   "face_layer": null,
+   "change_v17": "dipecah: zoom petani dipadatkan, ekornya jadi beat halte-aspal",
+   "v17_beat": [
+    25
+   ],
+   "beat": 25,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "chip",
+    "window": [
+     148.475,
+     152.939
+    ],
+    "chip_allowed": true,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": false,
+    "text_layers_max": 2,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": true
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 153.289,
+   "t1": 159.442,
+   "dur": 6.153,
+   "line": 11,
+   "lines": [
+    11,
+    12
+   ],
+   "sentence_idx": [
+    31,
+    32,
+    33
+   ],
+   "mode": "side",
+   "divider_dx": null,
+   "focus": [
+    1010,
+    1075
+   ],
+   "focus_label": "kota",
+   "zoomW": null,
+   "side_seg": "v15-halte-aspal",
+   "face_present": true,
+   "owo_present": true,
+   "year": 2,
+   "label": "SAMPING halte aspal: truk sayur lewat, Owo 9 berlabel menunggu angkutan + petani muat panen (tempat baru, menutup celah wajah 32,75 dtk)",
+   "narration_line": "Sementara di pulau kanan, desa pertama akhirnya terhubung jalan aspal. Truk sayur yang dulu terjebak lumpur sekarang lewat tiap pagi. Harga di pasar turun, petani mulai berani menanam lebih banyak.",
+   "orig_beat": "25b",
+   "face_layer": "side-scene",
+   "change_v17": "BARU: segmen v15-halte-aspal yang di v16 tidak terpakai",
+   "v17_beat": [
+    26
+   ],
+   "beat": 26,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "none",
+    "window": null,
+    "chip_allowed": false,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": false,
+    "text_layers_max": 1,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": false
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 159.442,
+   "t1": 162.604,
+   "dur": 3.162,
+   "line": 12,
+   "lines": [
+    12,
+    13
+   ],
+   "sentence_idx": [
+    33,
+    34,
+    35
+   ],
+   "mode": "split",
+   "divider_dx": 480,
+   "focus": [
+    900,
+    675
+   ],
+   "focus_label": "pulau",
+   "zoomW": 1300,
+   "side_seg": null,
+   "face_present": false,
+   "owo_present": false,
+   "year": 2,
+   "label": "Tahun ketiga, titik baliknya terasa",
+   "narration_line": "Petani di kanan bisa membawa panennya sendiri ke kota, tidak lagi murah ke tengkulak. Uang ongkos sekarang tinggal di kantong keluarga.",
+   "orig_beat": 26,
+   "face_layer": null,
+   "change_v17": null,
+   "v17_beat": [
+    27
+   ],
+   "beat": 27,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "chip",
+    "window": [
+     159.892,
+     162.254
+    ],
+    "chip_allowed": true,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": false,
+    "text_layers_max": 2,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": true
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 162.604,
+   "t1": 169.633,
+   "dur": 7.029,
+   "line": 13,
+   "lines": [
+    13
+   ],
+   "sentence_idx": [
+    35,
+    36
+   ],
+   "mode": "split",
+   "divider_dx": null,
+   "focus": [
+    1010,
+    1075
+   ],
+   "focus_label": "kota",
+   "zoomW": null,
+   "side_seg": null,
+   "face_present": false,
+   "owo_present": false,
+   "year": 3,
+   "label": "KARTU: kepuasan kiri anjlok 37%, inflasi menembus 140",
+   "narration_line": "Tahun ketiga, titik baliknya terasa. Di kiri, kepuasan rakyat anjlok ke tiga puluh tujuh persen dan inflasi menembus seratus empat puluh. Di kanan, tiga desa sudah terhubung, dan kas daerah justru bertambah dari pajak pasar yang hidup.",
+   "orig_beat": 27,
+   "face_layer": null,
+   "change_v17": null,
+   "card_kind": "toast",
+   "v17_beat": [
+    28
+   ],
+   "beat": 28,
+   "change_v18": "mode card->split: kepuasan th ini toast saja (card_kind=toast), bukan kartu/vonis",
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "toast",
+    "window": [
+     163.504,
+     167.104
+    ],
+    "chip_allowed": false,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": true,
+    "toast": {
+     "side": 0,
+     "icon": "heart",
+     "label": "KEPUASAN KIRI 37%",
+     "delta": "-21 poin",
+     "sub": "inflasi menembus 140",
+     "narration_line": 13
+    },
+    "text_layers_max": 2,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": false
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 169.633,
+   "t1": 176.493,
+   "dur": 6.86,
+   "line": 13,
+   "lines": [
+    13
+   ],
+   "sentence_idx": [
+    36
+   ],
+   "mode": "zoom-right",
+   "divider_dx": 320,
+   "focus": [
+    1400,
+    860
+   ],
+   "focus_label": "desa3",
+   "zoomW": 1000,
+   "side_seg": null,
+   "face_present": false,
+   "owo_present": false,
+   "year": 3,
+   "label": "Kanan 3 desa terhubung, kas bertambah dari pajak pasar yang hidup",
+   "narration_line": "Tahun ketiga, titik baliknya terasa. Di kiri, kepuasan rakyat anjlok ke tiga puluh tujuh persen dan inflasi menembus seratus empat puluh. Di kanan, tiga desa sudah terhubung, dan kas daerah justru bertambah dari pajak pasar yang hidup.",
+   "orig_beat": 28,
+   "face_layer": null,
+   "change_v17": null,
+   "v17_beat": [
+    29
+   ],
+   "beat": 29,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "chip",
+    "window": [
+     170.083,
+     176.143
+    ],
+    "chip_allowed": true,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": false,
+    "text_layers_max": 2,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": true
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 176.493,
+   "t1": 181.247,
+   "dur": 4.754,
+   "line": 13,
+   "lines": [
+    13,
+    14
+   ],
+   "sentence_idx": [
+    36,
+    37
+   ],
+   "mode": "zoom-right",
+   "divider_dx": 320,
+   "focus": [
+    800,
+    850
+   ],
+   "focus_label": "jalan",
+   "zoomW": 800,
+   "side_seg": null,
+   "face_present": false,
+   "owo_present": false,
+   "year": 3,
+   "label": "Pemerintah kanan sempat berutang menyelesaikan jalan utama",
+   "narration_line": "Tahun ketiga, titik baliknya terasa. Di kiri, kepuasan rakyat anjlok ke tiga puluh tujuh persen dan inflasi menembus seratus empat puluh. Di kanan, tiga desa sudah terhubung, dan kas daerah justru bertambah dari pajak pasar yang hidup.",
+   "orig_beat": 29,
+   "face_layer": null,
+   "change_v17": null,
+   "v17_beat": [
+    30
+   ],
+   "beat": 30,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "toast",
+    "window": [
+     177.243,
+     180.843
+    ],
+    "chip_allowed": false,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": true,
+    "toast": {
+     "side": 1,
+     "icon": "drop",
+     "label": "IRIGASI MENGALIR",
+     "delta": "panen 2x",
+     "sub": "sawah kering jadi hidup",
+     "narration_line": 13
+    },
+    "text_layers_max": 2,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": false
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 181.247,
+   "t1": 187.46,
+   "dur": 6.213,
+   "line": 14,
+   "lines": [
+    14
+   ],
+   "sentence_idx": [
+    37,
+    38
+   ],
+   "mode": "side",
+   "divider_dx": null,
+   "focus": [
+    1120,
+    760
+   ],
+   "focus_label": "sawah",
+   "zoomW": null,
+   "side_seg": "v15-sawah-irigasi",
+   "face_present": true,
+   "owo_present": true,
+   "year": 3,
+   "label": "Utang jadi aset: jembatan berdiri, irigasi mengalir, sawah panen 2x",
+   "narration_line": "Pemerintah kanan memang sempat berutang untuk menyelesaikan jalan utama. Tapi utang itu berubah jadi aset: jembatan berdiri, irigasi mengalir, dan sawah yang dulu kering sekarang panen dua kali.",
+   "orig_beat": 30,
+   "face_layer": "side-scene",
+   "change_v17": "trim ekor samping ke 6.19 dtk (dana halte-aspal)",
+   "v17_beat": [
+    31
+   ],
+   "beat": 31,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "none",
+    "window": null,
+    "chip_allowed": false,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": false,
+    "text_layers_max": 1,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": false
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 187.46,
+   "t1": 196.386,
+   "dur": 8.926,
+   "line": 14,
+   "lines": [
+    14,
+    15
+   ],
+   "sentence_idx": [
+    38,
+    39,
+    40
+   ],
+   "mode": "zoom-left",
+   "divider_dx": 640,
+   "focus": [
+    620,
+    700
+   ],
+   "focus_label": "balai",
+   "zoomW": 900,
+   "side_seg": null,
+   "face_present": false,
+   "owo_present": false,
+   "year": 3,
+   "label": "Kiri tidak berani mengurangi bansos: sekali dikurangi rakyat marah",
+   "narration_line": "Pemerintah kanan memang sempat berutang untuk menyelesaikan jalan utama. Tapi utang itu berubah jadi aset: jembatan berdiri, irigasi mengalir, dan sawah yang dulu kering sekarang panen dua kali.",
+   "orig_beat": 31,
+   "face_layer": null,
+   "change_v17": "memanjang menyerap trim beat samping sebelumnya",
+   "v17_beat": [
+    32
+   ],
+   "beat": 32,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "chip",
+    "window": [
+     187.91,
+     196.036
+    ],
+    "chip_allowed": true,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": false,
+    "text_layers_max": 2,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": true
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 196.386,
+   "t1": 202.601,
+   "dur": 6.215,
+   "line": 15,
+   "lines": [
+    15
+   ],
+   "sentence_idx": [
+    40,
+    41
+   ],
+   "mode": "side",
+   "divider_dx": null,
+   "focus": [
+    700,
+    820
+   ],
+   "focus_label": "antre",
+   "zoomW": null,
+   "side_seg": "v15-antre-bansos",
+   "face_present": true,
+   "owo_present": true,
+   "year": 3,
+   "label": "Bantuan diteruskan, kas menipis, jalan tetap rusak",
+   "narration_line": "Di kiri, pemerintah tidak berani mengurangi bansos. Sekali dikurangi, rakyat marah. Jadi bantuan diteruskan, kas menipis, dan jalan tetap rusak, karena uangnya habis sebelum sempat membangun apa pun.",
+   "orig_beat": 32,
+   "face_layer": "side-scene",
+   "change_v17": "trim ekor samping ke 6.19 dtk (dana halte-aspal)",
+   "v17_beat": [
+    33
+   ],
+   "beat": 33,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "none",
+    "window": null,
+    "chip_allowed": false,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": false,
+    "text_layers_max": 1,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": false
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 202.601,
+   "t1": 207.364,
+   "dur": 4.763,
+   "line": 15,
+   "lines": [
+    15,
+    16
+   ],
+   "sentence_idx": [
+    41,
+    42,
+    43
+   ],
+   "mode": "zoom-left",
+   "divider_dx": 640,
+   "focus": [
+    745,
+    985
+   ],
+   "focus_label": "desa4",
+   "zoomW": 900,
+   "side_seg": null,
+   "face_present": false,
+   "owo_present": false,
+   "year": 3,
+   "label": "Uangnya habis sebelum sempat membangun; tahun keempat ujian datang",
+   "narration_line": "Di kiri, pemerintah tidak berani mengurangi bansos. Sekali dikurangi, rakyat marah. Jadi bantuan diteruskan, kas menipis, dan jalan tetap rusak, karena uangnya habis sebelum sempat membangun apa pun.",
+   "orig_beat": 33,
+   "face_layer": null,
+   "change_v17": "memanjang menyerap trim beat samping sebelumnya",
+   "v17_beat": [
+    34
+   ],
+   "beat": 34,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "chip",
+    "window": [
+     203.051,
+     207.014
+    ],
+    "chip_allowed": true,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": false,
+    "text_layers_max": 2,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": true
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 207.364,
+   "t1": 212.158,
+   "dur": 4.794,
+   "line": 16,
+   "lines": [
+    16
+   ],
+   "sentence_idx": [
+    43
+   ],
+   "mode": "split",
+   "divider_dx": 480,
+   "focus": [
+    745,
+    985
+   ],
+   "focus_label": "desa4",
+   "zoomW": 1100,
+   "side_seg": null,
+   "face_present": false,
+   "owo_present": false,
+   "year": 4,
+   "label": "Hujan 3 minggu, banjir merendam desa rendah di kedua pulau",
+   "narration_line": "Tahun keempat, ujian datang. Hujan tiga minggu, banjir merendam desa-desa rendah di kedua pulau. Di kiri, bantuan terlambat karena jalan putus, dan warga mulai protes di balai desa.",
+   "orig_beat": 34,
+   "face_layer": null,
+   "change_v17": null,
+   "v17_beat": [
+    35
+   ],
+   "beat": 35,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "toast",
+    "window": [
+     208.114,
+     211.714
+    ],
+    "chip_allowed": false,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": true,
+    "toast": {
+     "side": 0,
+     "icon": "wave",
+     "label": "BANJIR TAHUN 4",
+     "delta": null,
+     "sub": "bantuan kiri terlambat, jalan putus",
+     "narration_line": 16
+    },
+    "text_layers_max": 2,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": false
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 212.158,
+   "t1": 218.114,
+   "dur": 5.956,
+   "line": 16,
+   "lines": [
+    16
+   ],
+   "sentence_idx": [
+    43,
+    44
+   ],
+   "mode": "zoom-left",
+   "divider_dx": 640,
+   "focus": [
+    745,
+    985
+   ],
+   "focus_label": "desa4",
+   "zoomW": 800,
+   "side_seg": null,
+   "face_present": false,
+   "owo_present": false,
+   "year": 4,
+   "label": "Kiri bantuan terlambat karena jalan putus, warga protes di balai",
+   "narration_line": "Tahun keempat, ujian datang. Hujan tiga minggu, banjir merendam desa-desa rendah di kedua pulau. Di kiri, bantuan terlambat karena jalan putus, dan warga mulai protes di balai desa.",
+   "orig_beat": 35,
+   "face_layer": null,
+   "change_v17": null,
+   "v17_beat": [
+    36
+   ],
+   "beat": 36,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "chip",
+    "window": [
+     212.608,
+     217.764
+    ],
+    "chip_allowed": true,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": false,
+    "text_layers_max": 2,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": true
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 218.114,
+   "t1": 224.907,
+   "dur": 6.793,
+   "line": 16,
+   "lines": [
+    16,
+    17
+   ],
+   "sentence_idx": [
+    44,
+    45,
+    46
+   ],
+   "mode": "zoom-right",
+   "divider_dx": 320,
+   "focus": [
+    800,
+    850
+   ],
+   "focus_label": "jalan",
+   "zoomW": 900,
+   "side_seg": null,
+   "face_present": false,
+   "owo_present": false,
+   "year": 4,
+   "label": "Kanan bantuan bergerak dari 3 arah lewat jalan baru",
+   "narration_line": "Tahun keempat, ujian datang. Hujan tiga minggu, banjir merendam desa-desa rendah di kedua pulau. Di kiri, bantuan terlambat karena jalan putus, dan warga mulai protes di balai desa.",
+   "orig_beat": 36,
+   "face_layer": null,
+   "change_v17": null,
+   "v17_beat": [
+    37
+   ],
+   "beat": 37,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "toast",
+    "window": [
+     219.014,
+     222.614
+    ],
+    "chip_allowed": false,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": true,
+    "toast": {
+     "side": 1,
+     "icon": "road",
+     "label": "JALUR PULIH",
+     "delta": "3 hari",
+     "sub": "bantuan dari tiga arah",
+     "narration_line": 16
+    },
+    "text_layers_max": 2,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": false
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 224.907,
+   "t1": 232.231,
+   "dur": 7.324,
+   "line": 17,
+   "lines": [
+    17,
+    18
+   ],
+   "sentence_idx": [
+    46,
+    47,
+    48
+   ],
+   "mode": "side",
+   "divider_dx": null,
+   "focus": [
+    620,
+    760
+   ],
+   "focus_label": "desa_owo",
+   "zoomW": null,
+   "side_seg": "v15-rumah-banjir",
+   "face_present": true,
+   "owo_present": true,
+   "year": 4,
+   "label": "Dalam 3 hari jalur pulih: Owo kanan sekolah, Owo kiri belajar di rumah tergenang",
+   "narration_line": "Di kanan, banjir juga datang, tapi bantuan bergerak dari tiga arah lewat jalan baru. Dalam tiga hari, jalur pulih. Owo kanan tetap berangkat sekolah, Owo kiri belajar di rumah yang masih tergenang.",
+   "orig_beat": 37,
+   "face_layer": "side-scene",
+   "change_v17": null,
+   "v17_beat": [
+    38
+   ],
+   "beat": 38,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "none",
+    "window": null,
+    "chip_allowed": false,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": false,
+    "text_layers_max": 1,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": false
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 232.231,
+   "t1": 240.442,
+   "dur": 8.211,
+   "line": 18,
+   "lines": [
+    18
+   ],
+   "sentence_idx": [
+    48,
+    49,
+    50
+   ],
+   "mode": "zoom-left",
+   "divider_dx": 640,
+   "focus": [
+    700,
+    820
+   ],
+   "focus_label": "antre",
+   "zoomW": 760,
+   "side_seg": null,
+   "face_present": false,
+   "owo_present": false,
+   "year": 5,
+   "label": "Tahun kelima, Owo berumur 12 tahun + Kiri: masih antre bantuan yang menyusut dimakan inflasi",
+   "narration_line": "Tahun kelima, Owo berumur dua belas tahun. Di kiri, dia masih antre bantuan yang nilainya menyusut dimakan inflasi. Di kanan, dia naik angkutan desa ke sekolah, dan ibunya menjual sayur ke kota dengan harga yang adil.",
+   "orig_beat": 39,
+   "face_layer": null,
+   "change_v17": null,
+   "v17_beat": [
+    39,
+    40
+   ],
+   "change_v18": "gabung beat v17 39+40 (intro tahun + beat berikutnya, baris 18): 81->79 beat",
+   "beat": 39,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "chip",
+    "window": [
+     232.681,
+     240.092
+    ],
+    "chip_allowed": true,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": false,
+    "text_layers_max": 2,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": true
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 240.442,
+   "t1": 246.774,
+   "dur": 6.332,
+   "line": 18,
+   "lines": [
+    18,
+    19
+   ],
+   "sentence_idx": [
+    50,
+    51
+   ],
+   "mode": "side",
+   "divider_dx": null,
+   "focus": [
+    700,
+    665
+   ],
+   "focus_label": "sekolah",
+   "zoomW": null,
+   "side_seg": "v16-kelas-interior",
+   "face_present": true,
+   "owo_present": true,
+   "year": 5,
+   "label": "INTERIOR kelas: Owo kanan naik angkutan desa ke sekolah, ibu jual sayur harga adil",
+   "narration_line": "Tahun kelima, Owo berumur dua belas tahun. Di kiri, dia masih antre bantuan yang nilainya menyusut dimakan inflasi. Di kanan, dia naik angkutan desa ke sekolah, dan ibunya menjual sayur ke kota dengan harga yang adil.",
+   "orig_beat": 40,
+   "face_layer": "side-scene",
+   "change_v17": "trim ekor samping ke 6.35 dtk (dana halte-aspal)",
+   "v17_beat": [
+    41
+   ],
+   "beat": 40,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "none",
+    "window": null,
+    "chip_allowed": false,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": false,
+    "text_layers_max": 1,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": false
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 246.774,
+   "t1": 253.719,
+   "dur": 6.945,
+   "line": 19,
+   "lines": [
+    19
+   ],
+   "sentence_idx": [
+    51,
+    52
+   ],
+   "mode": "card",
+   "divider_dx": null,
+   "focus": [
+    1010,
+    1075
+   ],
+   "focus_label": "kota",
+   "zoomW": null,
+   "side_seg": null,
+   "face_present": false,
+   "owo_present": false,
+   "year": 5,
+   "label": "KARTU akhir periode 1: kepuasan bansos runtuh 11%, inflasi 175",
+   "narration_line": "Lihat angkanya di akhir periode pertama. Kepuasan pulau bansos runtuh ke sebelas persen, inflasinya seratus tujuh puluh lima. Pulau infrastruktur naik ke tujuh puluh enam persen, empat desanya terhubung semua, dan kasnya surplus.",
+   "orig_beat": 41,
+   "face_layer": null,
+   "change_v17": "memanjang menyerap trim beat samping sebelumnya",
+   "card_kind": "verdict",
+   "v17_beat": [
+    42
+   ],
+   "beat": 41,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "verdict",
+    "window": [
+     247.224,
+     253.369
+    ],
+    "chip_allowed": false,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": true,
+    "card": {
+     "kind": "verdict",
+     "left": 11,
+     "right": 76,
+     "label": "KEPUASAN RAKYAT — TAHUN 5"
+    },
+    "text_layers_max": 2,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": false
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 253.719,
+   "t1": 260.591,
+   "dur": 6.872,
+   "line": 19,
+   "lines": [
+    19
+   ],
+   "sentence_idx": [
+    52,
+    53
+   ],
+   "mode": "zoom-right",
+   "divider_dx": 320,
+   "focus": [
+    1010,
+    1075
+   ],
+   "focus_label": "kota",
+   "zoomW": 1000,
+   "side_seg": null,
+   "face_present": false,
+   "owo_present": false,
+   "year": 5,
+   "label": "Infrastruktur naik 76%, 4 desa terhubung semua",
+   "narration_line": "Lihat angkanya di akhir periode pertama. Kepuasan pulau bansos runtuh ke sebelas persen, inflasinya seratus tujuh puluh lima. Pulau infrastruktur naik ke tujuh puluh enam persen, empat desanya terhubung semua, dan kasnya surplus.",
+   "orig_beat": 42,
+   "face_layer": null,
+   "change_v17": null,
+   "v17_beat": [
+    43
+   ],
+   "beat": 42,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "chip",
+    "window": [
+     254.169,
+     260.241
+    ],
+    "chip_allowed": true,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": false,
+    "text_layers_max": 2,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": true
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 260.591,
+   "t1": 266.872,
+   "dur": 6.281,
+   "line": 19,
+   "lines": [
+    19,
+    20
+   ],
+   "sentence_idx": [
+    53,
+    54,
+    55
+   ],
+   "mode": "split",
+   "divider_dx": 480,
+   "focus": [
+    900,
+    675
+   ],
+   "focus_label": "pulau",
+   "zoomW": 1300,
+   "side_seg": null,
+   "face_present": false,
+   "owo_present": false,
+   "year": 5,
+   "label": "Kas kanan surplus; lalu pemilu datang lagi",
+   "narration_line": "Lihat angkanya di akhir periode pertama. Kepuasan pulau bansos runtuh ke sebelas persen, inflasinya seratus tujuh puluh lima. Pulau infrastruktur naik ke tujuh puluh enam persen, empat desanya terhubung semua, dan kasnya surplus.",
+   "orig_beat": 43,
+   "face_layer": null,
+   "change_v17": null,
+   "v17_beat": [
+    44
+   ],
+   "beat": 43,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "chip",
+    "window": [
+     261.041,
+     266.522
+    ],
+    "chip_allowed": true,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": false,
+    "text_layers_max": 2,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": true
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 266.872,
+   "t1": 273.253,
+   "dur": 6.381,
+   "line": 20,
+   "lines": [
+    20
+   ],
+   "sentence_idx": [
+    55,
+    56
+   ],
+   "mode": "side",
+   "divider_dx": null,
+   "focus": [
+    620,
+    700
+   ],
+   "focus_label": "balai",
+   "zoomW": null,
+   "side_seg": "v16-debat-balai",
+   "face_present": true,
+   "owo_present": true,
+   "year": 5,
+   "label": "INTERIOR debat balai: Wowo 'bantuan ditambah' vs Wiwi 'jalan dirawat-diperluas' | v17: owo_present dikoreksi True (Owo barisan depan, swarm4 v16)",
+   "narration_line": "Lalu pemilu datang lagi. Wowo berkata, bantuan akan ditambah. Wiwi berkata, jalan akan dirawat dan diperluas. Kali ini rakyat tidak memilih janji yang paling cepat terasa, tetapi bukti yang mereka lihat sendiri.",
+   "orig_beat": 44,
+   "face_layer": "side-scene",
+   "change_v17": "trim ekor samping ke 6.40 dtk (dana halte-aspal)",
+   "v17_beat": [
+    45
+   ],
+   "beat": 44,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "none",
+    "window": null,
+    "chip_allowed": false,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": false,
+    "text_layers_max": 1,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": false
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 273.253,
+   "t1": 280.173,
+   "dur": 6.92,
+   "line": 20,
+   "lines": [
+    20
+   ],
+   "sentence_idx": [
+    56,
+    57
+   ],
+   "mode": "side",
+   "divider_dx": null,
+   "focus": [
+    620,
+    700
+   ],
+   "focus_label": "balai",
+   "zoomW": null,
+   "side_seg": "v15-pemilu-coblos-hasil",
+   "face_present": true,
+   "owo_present": true,
+   "year": 5,
+   "label": "PEMILU coblos+hasil: rakyat memilih bukti yang mereka lihat sendiri | v17: Owo 12 penonton berlabel di luar bilik coblos (belum pemilih)",
+   "narration_line": "Lalu pemilu datang lagi. Wowo berkata, bantuan akan ditambah. Wiwi berkata, jalan akan dirawat dan diperluas. Kali ini rakyat tidak memilih janji yang paling cepat terasa, tetapi bukti yang mereka lihat sendiri.",
+   "orig_beat": 45,
+   "face_layer": "side-scene",
+   "change_v17": "trim ekor samping ke 6.94 dtk (dana halte-aspal)",
+   "v17_beat": [
+    46
+   ],
+   "beat": 45,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "none",
+    "window": null,
+    "chip_allowed": false,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": false,
+    "text_layers_max": 1,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": false
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 280.173,
+   "t1": 285.053,
+   "dur": 4.88,
+   "line": 20,
+   "lines": [
+    20,
+    21
+   ],
+   "sentence_idx": [
+    57,
+    58,
+    59
+   ],
+   "mode": "split",
+   "divider_dx": 480,
+   "focus": [
+    900,
+    675
+   ],
+   "focus_label": "pulau",
+   "zoomW": 1300,
+   "side_seg": null,
+   "face_present": false,
+   "owo_present": false,
+   "year": 5,
+   "label": "Tahun keenam, perbedaan makin lebar",
+   "narration_line": "Lalu pemilu datang lagi. Wowo berkata, bantuan akan ditambah. Wiwi berkata, jalan akan dirawat dan diperluas. Kali ini rakyat tidak memilih janji yang paling cepat terasa, tetapi bukti yang mereka lihat sendiri.",
+   "orig_beat": 46,
+   "face_layer": null,
+   "change_v17": "memanjang menyerap trim beat samping sebelumnya",
+   "v17_beat": [
+    47
+   ],
+   "beat": 46,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "chip",
+    "window": [
+     280.623,
+     284.703
+    ],
+    "chip_allowed": true,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": false,
+    "text_layers_max": 2,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": true
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 285.053,
+   "t1": 291.599,
+   "dur": 6.546,
+   "line": 21,
+   "lines": [
+    21
+   ],
+   "sentence_idx": [
+    59
+   ],
+   "mode": "zoom-right",
+   "divider_dx": 320,
+   "focus": [
+    1010,
+    1035
+   ],
+   "focus_label": "pasar",
+   "zoomW": 900,
+   "side_seg": null,
+   "face_present": false,
+   "owo_present": false,
+   "year": 6,
+   "label": "Kanan angkutan bertambah, pasar ramai, anak sekolah ke kota",
+   "narration_line": "Tahun keenam, perbedaan itu makin lebar. Di kanan, angkutan desa bertambah, pasar makin ramai, dan anak-anak desa bisa sekolah ke kota tanpa berjalan kaki berjam-jam. Di kiri, antrean tetap jadi pemandangan setiap bulan.",
+   "orig_beat": 47,
+   "face_layer": null,
+   "change_v17": null,
+   "v17_beat": [
+    48
+   ],
+   "beat": 47,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "toast",
+    "window": [
+     285.953,
+     289.553
+    ],
+    "chip_allowed": false,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": true,
+    "toast": {
+     "side": 1,
+     "icon": "bus",
+     "label": "ANGKUTAN DESA",
+     "delta": "+ rute kota",
+     "sub": "sekolah lebih dekat",
+     "narration_line": 21
+    },
+    "text_layers_max": 2,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": false
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 291.599,
+   "t1": 298.78,
+   "dur": 7.181,
+   "line": 21,
+   "lines": [
+    21,
+    22
+   ],
+   "sentence_idx": [
+    59,
+    60,
+    61
+   ],
+   "mode": "split",
+   "divider_dx": 480,
+   "focus": [
+    700,
+    820
+   ],
+   "focus_label": "antre",
+   "zoomW": 1000,
+   "side_seg": null,
+   "face_present": false,
+   "owo_present": false,
+   "year": 6,
+   "label": "Kiri antrean tetap jadi pemandangan setiap bulan",
+   "narration_line": "Tahun keenam, perbedaan itu makin lebar. Di kanan, angkutan desa bertambah, pasar makin ramai, dan anak-anak desa bisa sekolah ke kota tanpa berjalan kaki berjam-jam. Di kiri, antrean tetap jadi pemandangan setiap bulan.",
+   "orig_beat": 48,
+   "face_layer": null,
+   "change_v17": null,
+   "v17_beat": [
+    49
+   ],
+   "beat": 48,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "chip",
+    "window": [
+     292.049,
+     298.43
+    ],
+    "chip_allowed": true,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": false,
+    "text_layers_max": 2,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": true
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 298.78,
+   "t1": 304.578,
+   "dur": 5.798,
+   "line": 22,
+   "lines": [
+    22
+   ],
+   "sentence_idx": [
+    61
+   ],
+   "mode": "zoom-left",
+   "divider_dx": 640,
+   "focus": [
+    1010,
+    1035
+   ],
+   "focus_label": "pasar",
+   "zoomW": 760,
+   "side_seg": null,
+   "face_present": false,
+   "owo_present": false,
+   "year": 6,
+   "label": "Owo kiri bantu ibu berjualan, dagangan sering terlambat datang",
+   "narration_line": "Owo kiri mulai membantu ibunya berjualan, tetapi dagangan sering terlambat datang. Owo kanan membantu ibunya mengemas sayur, dan sore harinya masih sempat belajar. Waktu mereka sama, tetapi jalannya berbeda.",
+   "orig_beat": 49,
+   "face_layer": null,
+   "change_v17": null,
+   "v17_beat": [
+    50
+   ],
+   "beat": 49,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "chip",
+    "window": [
+     299.23,
+     304.228
+    ],
+    "chip_allowed": true,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": false,
+    "text_layers_max": 2,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": true
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 304.578,
+   "t1": 311.174,
+   "dur": 6.596,
+   "line": 22,
+   "lines": [
+    22
+   ],
+   "sentence_idx": [
+    61,
+    62,
+    63
+   ],
+   "mode": "side",
+   "divider_dx": null,
+   "focus": [
+    1010,
+    1035
+   ],
+   "focus_label": "pasar",
+   "zoomW": null,
+   "side_seg": "v15-warung-kemas-sayur",
+   "face_present": true,
+   "owo_present": true,
+   "year": 6,
+   "label": "Owo kanan bantu kemas sayur, sore masih sempat belajar",
+   "narration_line": "Owo kiri mulai membantu ibunya berjualan, tetapi dagangan sering terlambat datang. Owo kanan membantu ibunya mengemas sayur, dan sore harinya masih sempat belajar. Waktu mereka sama, tetapi jalannya berbeda.",
+   "orig_beat": 50,
+   "face_layer": "side-scene",
+   "change_v17": null,
+   "v17_beat": [
+    51
+   ],
+   "beat": 50,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "none",
+    "window": null,
+    "chip_allowed": false,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": false,
+    "text_layers_max": 1,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": false
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 311.174,
+   "t1": 313.714,
+   "dur": 2.54,
+   "line": 22,
+   "lines": [
+    22,
+    23
+   ],
+   "sentence_idx": [
+    63,
+    64
+   ],
+   "mode": "split",
+   "divider_dx": 480,
+   "focus": [
+    620,
+    760
+   ],
+   "focus_label": "desa_owo",
+   "zoomW": 900,
+   "side_seg": null,
+   "face_present": false,
+   "owo_present": false,
+   "year": 6,
+   "label": "Waktu mereka sama, jalannya berbeda",
+   "narration_line": "Owo kiri mulai membantu ibunya berjualan, tetapi dagangan sering terlambat datang. Owo kanan membantu ibunya mengemas sayur, dan sore harinya masih sempat belajar. Waktu mereka sama, tetapi jalannya berbeda.",
+   "orig_beat": 51,
+   "face_layer": null,
+   "change_v17": null,
+   "v17_beat": [
+    52
+   ],
+   "beat": 51,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "chip",
+    "window": [
+     311.624,
+     313.364
+    ],
+    "chip_allowed": true,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": false,
+    "text_layers_max": 2,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": true
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 313.714,
+   "t1": 317.479,
+   "dur": 3.765,
+   "line": 23,
+   "lines": [
+    23
+   ],
+   "sentence_idx": [
+    64,
+    65
+   ],
+   "mode": "zoom-right",
+   "divider_dx": 320,
+   "focus": [
+    620,
+    760
+   ],
+   "focus_label": "desa_owo",
+   "zoomW": 760,
+   "side_seg": null,
+   "face_present": false,
+   "owo_present": false,
+   "year": 7,
+   "label": "Tahun ketujuh rumah-rumah kanan mulai membaik",
+   "narration_line": "Tahun ketujuh, rumah-rumah di kanan mulai membaik. Atap diganti, dinding diperkuat, warung kecil bermunculan di tepi jalan. Di kiri, rumah-rumah tetap sama, karena penghasilan warga habis untuk kebutuhan hari ini.",
+   "orig_beat": 52,
+   "face_layer": null,
+   "change_v17": null,
+   "v17_beat": [
+    53
+   ],
+   "beat": 52,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "strip",
+    "window": [
+     314.114,
+     317.114
+    ],
+    "chip_allowed": false,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": true,
+    "strip": {
+     "year": 7
+    },
+    "text_layers_max": 2,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": false
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 317.479,
+   "t1": 324.018,
+   "dur": 6.539,
+   "line": 23,
+   "lines": [
+    23
+   ],
+   "sentence_idx": [
+    65,
+    66
+   ],
+   "mode": "side",
+   "divider_dx": null,
+   "focus": [
+    620,
+    760
+   ],
+   "focus_label": "desa_owo",
+   "zoomW": null,
+   "side_seg": "v15-renovasi-rumah",
+   "face_present": true,
+   "owo_present": true,
+   "year": 7,
+   "label": "Atap diganti, dinding diperkuat, warung kecil bermunculan tepi jalan",
+   "narration_line": "Tahun ketujuh, rumah-rumah di kanan mulai membaik. Atap diganti, dinding diperkuat, warung kecil bermunculan di tepi jalan. Di kiri, rumah-rumah tetap sama, karena penghasilan warga habis untuk kebutuhan hari ini.",
+   "orig_beat": 53,
+   "face_layer": "side-scene",
+   "change_v17": null,
+   "v17_beat": [
+    54
+   ],
+   "beat": 53,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "none",
+    "window": null,
+    "chip_allowed": false,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": false,
+    "text_layers_max": 1,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": false
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 324.018,
+   "t1": 329.086,
+   "dur": 5.068,
+   "line": 23,
+   "lines": [
+    23
+   ],
+   "sentence_idx": [
+    66
+   ],
+   "mode": "zoom-left",
+   "divider_dx": 640,
+   "focus": [
+    620,
+    760
+   ],
+   "focus_label": "desa_owo",
+   "zoomW": 760,
+   "side_seg": null,
+   "face_present": false,
+   "owo_present": false,
+   "year": 7,
+   "label": "Kiri rumah tetap sama, penghasilan habis untuk kebutuhan hari ini",
+   "narration_line": "Tahun ketujuh, rumah-rumah di kanan mulai membaik. Atap diganti, dinding diperkuat, warung kecil bermunculan di tepi jalan. Di kiri, rumah-rumah tetap sama, karena penghasilan warga habis untuk kebutuhan hari ini.",
+   "orig_beat": 54,
+   "face_layer": null,
+   "change_v17": null,
+   "v17_beat": [
+    55
+   ],
+   "beat": 54,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "chip",
+    "window": [
+     324.468,
+     328.736
+    ],
+    "chip_allowed": true,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": false,
+    "text_layers_max": 2,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": true
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 329.086,
+   "t1": 335.534,
+   "dur": 6.448,
+   "line": 23,
+   "lines": [
+    23,
+    24
+   ],
+   "sentence_idx": [
+    66,
+    67,
+    68
+   ],
+   "mode": "zoom-left",
+   "divider_dx": 640,
+   "focus": [
+    800,
+    850
+   ],
+   "focus_label": "jalan",
+   "zoomW": 900,
+   "side_seg": null,
+   "face_present": false,
+   "owo_present": false,
+   "year": 7,
+   "label": "Bukan rakyat kiri malas: hasil kerja dipotong ongkos dan harga mahal",
+   "narration_line": "Tahun ketujuh, rumah-rumah di kanan mulai membaik. Atap diganti, dinding diperkuat, warung kecil bermunculan di tepi jalan. Di kiri, rumah-rumah tetap sama, karena penghasilan warga habis untuk kebutuhan hari ini.",
+   "orig_beat": 55,
+   "face_layer": null,
+   "change_v17": null,
+   "v17_beat": [
+    56
+   ],
+   "beat": 55,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "chip",
+    "window": [
+     329.536,
+     335.184
+    ],
+    "chip_allowed": true,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": false,
+    "text_layers_max": 2,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": true
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 335.534,
+   "t1": 342.027,
+   "dur": 6.493,
+   "line": 24,
+   "lines": [
+    24,
+    25
+   ],
+   "sentence_idx": [
+    68,
+    69,
+    70
+   ],
+   "mode": "zoom-left",
+   "divider_dx": 640,
+   "focus": [
+    800,
+    850
+   ],
+   "focus_label": "jalan",
+   "zoomW": 800,
+   "side_seg": null,
+   "face_present": false,
+   "owo_present": false,
+   "year": 7,
+   "label": "Kerja keras tanpa jalan seperti berlari di lumpur",
+   "narration_line": "Bukan karena rakyat kiri malas. Hasil kerja mereka dipotong ongkos, harga mahal, dan waktu hilang di jalan rusak. Kerja keras tanpa jalan itu seperti berlari di lumpur.",
+   "orig_beat": 56,
+   "face_layer": null,
+   "change_v17": null,
+   "v17_beat": [
+    57
+   ],
+   "beat": 56,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "chip",
+    "window": [
+     335.984,
+     341.677
+    ],
+    "chip_allowed": true,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": false,
+    "text_layers_max": 2,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": true
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 342.027,
+   "t1": 346.114,
+   "dur": 4.087,
+   "line": 25,
+   "lines": [
+    25
+   ],
+   "sentence_idx": [
+    70,
+    71
+   ],
+   "mode": "split",
+   "divider_dx": 480,
+   "focus": [
+    1010,
+    1165
+   ],
+   "focus_label": "pelabuhan",
+   "zoomW": 1200,
+   "side_seg": null,
+   "face_present": false,
+   "owo_present": false,
+   "year": 8,
+   "label": "Tahun kedelapan badai besar menghantam kedua pulau",
+   "narration_line": "Tahun kedelapan, badai besar menghantam kedua pulau. Angin merobohkan atap dan gelombang menutup pelabuhan, tetapi truk bantuan, obat, dan makanan di kanan tiba pada hari yang sama lewat jalan darat. Di kiri, desa terluar terisolasi berhari-hari, dan protes kembali pecah.",
+   "orig_beat": 57,
+   "face_layer": null,
+   "change_v17": null,
+   "v17_beat": [
+    58
+   ],
+   "beat": 57,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "toast",
+    "window": [
+     342.627,
+     345.627
+    ],
+    "chip_allowed": false,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": true,
+    "toast": {
+     "side": 0,
+     "icon": "storm",
+     "label": "BADAI TAHUN 8",
+     "delta": null,
+     "sub": "pelabuhan tutup, jalan darat diuji",
+     "narration_line": 25
+    },
+    "text_layers_max": 2,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": false
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 346.114,
+   "t1": 352.805,
+   "dur": 6.691,
+   "line": 25,
+   "lines": [
+    25
+   ],
+   "sentence_idx": [
+    71
+   ],
+   "mode": "zoom-right",
+   "divider_dx": 320,
+   "focus": [
+    1010,
+    1165
+   ],
+   "focus_label": "pelabuhan",
+   "zoomW": 900,
+   "side_seg": null,
+   "face_present": false,
+   "owo_present": false,
+   "year": 8,
+   "label": "Angin robohkan atap, gelombang tutup pelabuhan, truk kanan tiba hari yang sama",
+   "narration_line": "Tahun kedelapan, badai besar menghantam kedua pulau. Angin merobohkan atap dan gelombang menutup pelabuhan, tetapi truk bantuan, obat, dan makanan di kanan tiba pada hari yang sama lewat jalan darat. Di kiri, desa terluar terisolasi berhari-hari, dan protes kembali pecah.",
+   "orig_beat": 58,
+   "face_layer": null,
+   "change_v17": null,
+   "v17_beat": [
+    59
+   ],
+   "beat": 58,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "chip",
+    "window": [
+     346.564,
+     352.455
+    ],
+    "chip_allowed": true,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": false,
+    "text_layers_max": 2,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": true
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 352.805,
+   "t1": 359.391,
+   "dur": 6.586,
+   "line": 25,
+   "lines": [
+    25
+   ],
+   "sentence_idx": [
+    71,
+    72
+   ],
+   "mode": "side",
+   "divider_dx": null,
+   "focus": [
+    1010,
+    1165
+   ],
+   "focus_label": "pelabuhan",
+   "zoomW": null,
+   "side_seg": "v15-pelabuhan-badai",
+   "face_present": true,
+   "owo_present": true,
+   "year": 8,
+   "label": "Bantuan, obat, makanan kanan tiba lewat jalan darat",
+   "narration_line": "Tahun kedelapan, badai besar menghantam kedua pulau. Angin merobohkan atap dan gelombang menutup pelabuhan, tetapi truk bantuan, obat, dan makanan di kanan tiba pada hari yang sama lewat jalan darat. Di kiri, desa terluar terisolasi berhari-hari, dan protes kembali pecah.",
+   "orig_beat": 59,
+   "face_layer": "side-scene",
+   "change_v17": null,
+   "v17_beat": [
+    60
+   ],
+   "beat": 59,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "none",
+    "window": null,
+    "chip_allowed": false,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": false,
+    "text_layers_max": 1,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": false
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 359.391,
+   "t1": 362.25,
+   "dur": 2.859,
+   "line": 25,
+   "lines": [
+    25,
+    26
+   ],
+   "sentence_idx": [
+    72,
+    73
+   ],
+   "mode": "zoom-left",
+   "divider_dx": 640,
+   "focus": [
+    1400,
+    860
+   ],
+   "focus_label": "desa3",
+   "zoomW": 900,
+   "side_seg": null,
+   "face_present": false,
+   "owo_present": false,
+   "year": 8,
+   "label": "Kiri desa terluar terisolasi berhari-hari, protes kembali pecah",
+   "narration_line": "Tahun kedelapan, badai besar menghantam kedua pulau. Angin merobohkan atap dan gelombang menutup pelabuhan, tetapi truk bantuan, obat, dan makanan di kanan tiba pada hari yang sama lewat jalan darat. Di kiri, desa terluar terisolasi berhari-hari, dan protes kembali pecah.",
+   "orig_beat": 60,
+   "face_layer": null,
+   "change_v17": null,
+   "v17_beat": [
+    61
+   ],
+   "beat": 60,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "chip",
+    "window": [
+     359.841,
+     361.9
+    ],
+    "chip_allowed": true,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": false,
+    "text_layers_max": 2,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": true
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 362.25,
+   "t1": 368.275,
+   "dur": 6.025,
+   "line": 26,
+   "lines": [
+    26
+   ],
+   "sentence_idx": [
+    73,
+    74
+   ],
+   "mode": "zoom-right",
+   "divider_dx": 320,
+   "focus": [
+    1010,
+    1165
+   ],
+   "focus_label": "pelabuhan",
+   "zoomW": 900,
+   "side_seg": null,
+   "face_present": false,
+   "owo_present": false,
+   "year": 8,
+   "label": "Sesudah badai kanan pakai kas surplus perbaiki atap+pelabuhan",
+   "narration_line": "Sesudah badai, kanan memakai kas surplus untuk memperbaiki atap dan pelabuhan. Kiri memakai sisa kas untuk bantuan darurat, lalu nyaris kosong. Satu memperbaiki sebabnya, satu menambal akibatnya.",
+   "orig_beat": 61,
+   "face_layer": null,
+   "change_v17": null,
+   "v17_beat": [
+    62
+   ],
+   "beat": 61,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "chip",
+    "window": [
+     362.7,
+     367.925
+    ],
+    "chip_allowed": true,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": false,
+    "text_layers_max": 2,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": true
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 368.275,
+   "t1": 377.226,
+   "dur": 8.951,
+   "line": 26,
+   "lines": [
+    26,
+    27
+   ],
+   "sentence_idx": [
+    74,
+    75,
+    76
+   ],
+   "mode": "split",
+   "divider_dx": 480,
+   "focus": [
+    620,
+    700
+   ],
+   "focus_label": "balai",
+   "zoomW": 1100,
+   "side_seg": null,
+   "face_present": false,
+   "owo_present": false,
+   "year": 8,
+   "label": "Kiri sisa kas untuk bantuan darurat lalu nyaris kosong: satu perbaiki sebab, satu tambal akibat",
+   "narration_line": "Sesudah badai, kanan memakai kas surplus untuk memperbaiki atap dan pelabuhan. Kiri memakai sisa kas untuk bantuan darurat, lalu nyaris kosong. Satu memperbaiki sebabnya, satu menambal akibatnya.",
+   "orig_beat": 62,
+   "face_layer": null,
+   "change_v17": null,
+   "v17_beat": [
+    63
+   ],
+   "beat": 62,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "chip",
+    "window": [
+     368.725,
+     376.876
+    ],
+    "chip_allowed": true,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": false,
+    "text_layers_max": 2,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": true
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 377.226,
+   "t1": 381.193,
+   "dur": 3.967,
+   "line": 27,
+   "lines": [
+    27
+   ],
+   "sentence_idx": [
+    76,
+    77
+   ],
+   "mode": "split",
+   "divider_dx": null,
+   "focus": [
+    1010,
+    1075
+   ],
+   "focus_label": "kota",
+   "zoomW": null,
+   "side_seg": null,
+   "face_present": false,
+   "owo_present": false,
+   "year": 9,
+   "label": "KARTU: tahun kesembilan kas pulau kiri akhirnya minus",
+   "narration_line": "Tahun kesembilan, kas pulau kiri akhirnya minus. Bantuan masih dibagikan, tetapi jumlahnya tidak lagi pasti. Kadang datang terlambat, kadang berkurang. Rakyat yang dulu bergantung sekarang cemas setiap bulan.",
+   "orig_beat": 63,
+   "face_layer": null,
+   "change_v17": null,
+   "card_kind": "kas",
+   "v17_beat": [
+    64
+   ],
+   "beat": 63,
+   "change_v18": "mode card->split + card_kind=kas: kartu ini bukan vonis kepuasan, tidak boleh ditimpakan bar % kepuasan",
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "card",
+    "window": [
+     377.676,
+     380.843
+    ],
+    "chip_allowed": false,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": true,
+    "card": {
+     "kind": "kas",
+     "label": "KAS MINUS",
+     "sub": "bantuan masih dibagikan — jumlahnya tak lagi pasti"
+    },
+    "text_layers_max": 2,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": false
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 381.193,
+   "t1": 387.697,
+   "dur": 6.504,
+   "line": 27,
+   "lines": [
+    27
+   ],
+   "sentence_idx": [
+    77,
+    78
+   ],
+   "mode": "side",
+   "divider_dx": null,
+   "focus": [
+    700,
+    820
+   ],
+   "focus_label": "antre",
+   "zoomW": null,
+   "side_seg": "v15-antre-bansos",
+   "face_present": true,
+   "owo_present": true,
+   "year": 9,
+   "label": "Bantuan jumlahnya tak lagi pasti, rakyat cemas setiap bulan",
+   "narration_line": "Tahun kesembilan, kas pulau kiri akhirnya minus. Bantuan masih dibagikan, tetapi jumlahnya tidak lagi pasti. Kadang datang terlambat, kadang berkurang. Rakyat yang dulu bergantung sekarang cemas setiap bulan.",
+   "orig_beat": 64,
+   "face_layer": "side-scene",
+   "change_v17": null,
+   "v17_beat": [
+    65
+   ],
+   "beat": 64,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "none",
+    "window": null,
+    "chip_allowed": false,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": false,
+    "text_layers_max": 1,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": false
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 387.697,
+   "t1": 392.68,
+   "dur": 4.983,
+   "line": 27,
+   "lines": [
+    27,
+    28
+   ],
+   "sentence_idx": [
+    78,
+    79,
+    80
+   ],
+   "mode": "zoom-left",
+   "divider_dx": 640,
+   "focus": [
+    700,
+    820
+   ],
+   "focus_label": "antre",
+   "zoomW": 800,
+   "side_seg": null,
+   "face_present": false,
+   "owo_present": false,
+   "year": 9,
+   "label": "Kadang datang terlambat, kadang berkurang",
+   "narration_line": "Tahun kesembilan, kas pulau kiri akhirnya minus. Bantuan masih dibagikan, tetapi jumlahnya tidak lagi pasti. Kadang datang terlambat, kadang berkurang. Rakyat yang dulu bergantung sekarang cemas setiap bulan.",
+   "orig_beat": 65,
+   "face_layer": null,
+   "change_v17": null,
+   "v17_beat": [
+    66
+   ],
+   "beat": 65,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "chip",
+    "window": [
+     388.147,
+     392.33
+    ],
+    "chip_allowed": true,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": false,
+    "text_layers_max": 2,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": true
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 392.68,
+   "t1": 399.495,
+   "dur": 6.815,
+   "line": 28,
+   "lines": [
+    28
+   ],
+   "sentence_idx": [
+    80,
+    81
+   ],
+   "mode": "zoom-right",
+   "divider_dx": 320,
+   "focus": [
+    1010,
+    1035
+   ],
+   "focus_label": "pasar",
+   "zoomW": 900,
+   "side_seg": null,
+   "face_present": false,
+   "owo_present": false,
+   "year": 9,
+   "label": "Kanan kas terus bertambah dari pasar yang hidup, bukan pajak naik",
+   "narration_line": "Di kanan, kas daerah terus bertambah dari pasar yang hidup. Bukan karena pajak dinaikkan, tetapi karena lebih banyak orang berjualan, lebih banyak truk lewat, dan lebih banyak uang berputar di desa sendiri.",
+   "orig_beat": 66,
+   "face_layer": null,
+   "change_v17": null,
+   "v17_beat": [
+    67
+   ],
+   "beat": 66,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "chip",
+    "window": [
+     393.13,
+     399.145
+    ],
+    "chip_allowed": true,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": false,
+    "text_layers_max": 2,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": true
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 399.495,
+   "t1": 406.336,
+   "dur": 6.841,
+   "line": 28,
+   "lines": [
+    28,
+    29
+   ],
+   "sentence_idx": [
+    81,
+    82
+   ],
+   "mode": "zoom-right",
+   "divider_dx": 320,
+   "focus": [
+    1010,
+    1035
+   ],
+   "focus_label": "pasar",
+   "zoomW": 820,
+   "side_seg": null,
+   "face_present": false,
+   "owo_present": false,
+   "year": 9,
+   "label": "Lebih banyak orang berjualan, truk lewat, uang berputar di desa sendiri",
+   "narration_line": "Di kanan, kas daerah terus bertambah dari pasar yang hidup. Bukan karena pajak dinaikkan, tetapi karena lebih banyak orang berjualan, lebih banyak truk lewat, dan lebih banyak uang berputar di desa sendiri.",
+   "orig_beat": 67,
+   "face_layer": null,
+   "change_v17": null,
+   "v17_beat": [
+    68
+   ],
+   "beat": 67,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "chip",
+    "window": [
+     399.945,
+     405.986
+    ],
+    "chip_allowed": true,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": false,
+    "text_layers_max": 2,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": true
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 406.336,
+   "t1": 415.146,
+   "dur": 8.81,
+   "line": 29,
+   "lines": [
+    29
+   ],
+   "sentence_idx": [
+    82,
+    83
+   ],
+   "mode": "zoom-left",
+   "divider_dx": 640,
+   "focus": [
+    905,
+    545
+   ],
+   "focus_label": "desa2",
+   "zoomW": 900,
+   "side_seg": null,
+   "face_present": false,
+   "owo_present": false,
+   "year": 10,
+   "label": "Tahun kesepuluh, Owo berumur 17 tahun + Owo kiri lulus, cari kerja berjalan dari desa ke desa",
+   "narration_line": "Tahun kesepuluh, Owo berumur tujuh belas tahun. Owo kiri lulus sekolah dan mencari kerja dengan berjalan dari desa ke desa. Owo kanan lulus, lalu bekerja di koperasi sayur milik warga, tidak jauh dari rumah ibunya.",
+   "orig_beat": 69,
+   "face_layer": null,
+   "change_v17": null,
+   "v17_beat": [
+    69,
+    70
+   ],
+   "change_v18": "gabung beat v17 69+70 (intro tahun + beat berikutnya, baris 29): 81->79 beat",
+   "beat": 68,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "chip",
+    "window": [
+     406.786,
+     414.796
+    ],
+    "chip_allowed": true,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": false,
+    "text_layers_max": 2,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": true
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 415.146,
+   "t1": 421.367,
+   "dur": 6.221,
+   "line": 29,
+   "lines": [
+    29,
+    30
+   ],
+   "sentence_idx": [
+    83,
+    84,
+    85
+   ],
+   "mode": "side",
+   "divider_dx": null,
+   "focus": [
+    1010,
+    1075
+   ],
+   "focus_label": "kota",
+   "zoomW": null,
+   "side_seg": "v15-koperasi-owo17",
+   "face_present": true,
+   "owo_present": true,
+   "year": 10,
+   "label": "KLIMAKS Owo 17 kanan bekerja di koperasi sayur warga dekat rumah ibu",
+   "narration_line": "Tahun kesepuluh, Owo berumur tujuh belas tahun. Owo kiri lulus sekolah dan mencari kerja dengan berjalan dari desa ke desa. Owo kanan lulus, lalu bekerja di koperasi sayur milik warga, tidak jauh dari rumah ibunya.",
+   "orig_beat": 70,
+   "face_layer": "side-scene",
+   "change_v17": " | vonis: Owo full-scene, anchor OFF (anti dobel), crossfade 0,4 dtk ke/dari anchor",
+   "v17_beat": [
+    71
+   ],
+   "beat": 69,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "none",
+    "window": null,
+    "chip_allowed": false,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": false,
+    "text_layers_max": 1,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": false
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 421.367,
+   "t1": 429.422,
+   "dur": 8.055,
+   "line": 30,
+   "lines": [
+    30
+   ],
+   "sentence_idx": [
+    85,
+    86,
+    87
+   ],
+   "mode": "card",
+   "divider_dx": null,
+   "focus": [
+    1010,
+    1075
+   ],
+   "focus_label": "kota",
+   "zoomW": null,
+   "side_seg": null,
+   "face_present": true,
+   "owo_present": true,
+   "year": 10,
+   "label": "KARTU vonis 1 metrik: kepuasan bansos tetap 12%, kas minus",
+   "narration_line": "Lihat angka akhirnya. Sepuluh tahun kemudian, kepuasan pulau bansos tetap dua belas persen dan kasnya minus. Pulau infrastruktur tujuh puluh tujuh persen, empat desanya terhubung, dan kasnya hampir dua kali lipat dari awal.",
+   "orig_beat": 71,
+   "face_layer": "owo17-anchor-kanan",
+   "change_v17": "anchor wajah Owo 17 ditahan (face+owo True, mode/porsi samping tidak berubah)",
+   "anchor": {
+    "sisi": "kanan",
+    "ekspresi": "prihatin, menoleh ke angka 12%",
+    "catatan_layout": "kartu vonis digeser kiri 8%, anchor kanan",
+    "tinggi_frame_pct": 34,
+    "label": null,
+    "gerak": "blink 3-4 dtk + napas + kepala menoleh ke fakta yang disebut (anti-freeze)",
+    "transisi": "crossfade 0,4 dtk tumpang tindih di batas beat, wajah tidak pernah hilang",
+    "label_allowed": false,
+    "catatan_v19": "wajah-saja tanpa label teks (hud_v19 show_label=False); chip tahun slot kiri disjoint dari chip/rail Owo"
+   },
+   "card_kind": "verdict",
+   "v17_beat": [
+    72
+   ],
+   "beat": 70,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "verdict",
+    "window": [
+     421.817,
+     429.072
+    ],
+    "chip_allowed": false,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": true,
+    "card": {
+     "kind": "verdict",
+     "left": 12,
+     "right": 77,
+     "label": "KEPUASAN RAKYAT — TAHUN 10"
+    },
+    "text_layers_max": 2,
+    "owo_present": true,
+    "owo_layout": "chip",
+    "owo_side": 1,
+    "owo_window": [
+     421.367,
+     429.422
+    ],
+    "owo_label_allowed": false,
+    "pill_allowed": false
+   },
+   "change_v19": "HUD v19: wajah Owo wajah-saja di tengah, tanpa label; lapis teks maks 2"
+  },
+  {
+   "t0": 429.422,
+   "t1": 437.289,
+   "dur": 7.867,
+   "line": 30,
+   "lines": [
+    30
+   ],
+   "sentence_idx": [
+    87
+   ],
+   "mode": "split",
+   "divider_dx": 480,
+   "focus": [
+    900,
+    675
+   ],
+   "focus_label": "pulau",
+   "zoomW": 1400,
+   "side_seg": null,
+   "face_present": true,
+   "owo_present": true,
+   "year": 10,
+   "label": "Infrastruktur 77%, 4 desa terhubung, kas hampir 2x lipat dari awal",
+   "narration_line": "Lihat angka akhirnya. Sepuluh tahun kemudian, kepuasan pulau bansos tetap dua belas persen dan kasnya minus. Pulau infrastruktur tujuh puluh tujuh persen, empat desanya terhubung, dan kasnya hampir dua kali lipat dari awal.",
+   "orig_beat": 72,
+   "face_layer": "owo17-anchor-kiri",
+   "change_v17": "anchor wajah Owo 17 ditahan (face+owo True, mode/porsi samping tidak berubah)",
+   "anchor": {
+    "sisi": "kiri",
+    "ekspresi": "tegak, menoleh ke pulau kanan 77%",
+    "catatan_layout": "anchor kiri, split tetap terbaca",
+    "tinggi_frame_pct": 34,
+    "label": null,
+    "gerak": "blink 3-4 dtk + napas + kepala menoleh ke fakta yang disebut (anti-freeze)",
+    "transisi": "crossfade 0,4 dtk tumpang tindih di batas beat, wajah tidak pernah hilang",
+    "label_allowed": false,
+    "catatan_v19": "wajah-saja tanpa label teks (hud_v19 show_label=False); chip tahun slot kiri disjoint dari chip/rail Owo"
+   },
+   "v17_beat": [
+    73
+   ],
+   "beat": 71,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "chip",
+    "window": [
+     429.872,
+     436.939
+    ],
+    "chip_allowed": true,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": false,
+    "text_layers_max": 2,
+    "owo_present": true,
+    "owo_layout": "chip",
+    "owo_side": 0,
+    "owo_window": [
+     429.422,
+     437.289
+    ],
+    "owo_label_allowed": false,
+    "pill_allowed": true
+   },
+   "change_v19": "HUD v19: chip tahun slot kiri (8,3,188,43) disjoint dari Owo; label Owo mati -> overlap 0, lapis teks 2"
+  },
+  {
+   "t0": 437.289,
+   "t1": 441.922,
+   "dur": 4.633,
+   "line": 30,
+   "lines": [
+    30,
+    31
+   ],
+   "sentence_idx": [
+    87,
+    88,
+    89,
+    90
+   ],
+   "mode": "single-left",
+   "divider_dx": 960,
+   "focus": [
+    700,
+    820
+   ],
+   "focus_label": "antre",
+   "zoomW": 900,
+   "side_seg": null,
+   "face_present": true,
+   "owo_present": true,
+   "year": 10,
+   "label": "VONIS pulau tunggal kiri: jadi siapa menang? Bansos menang tahun pertama, itu fakta",
+   "narration_line": "Lihat angka akhirnya. Sepuluh tahun kemudian, kepuasan pulau bansos tetap dua belas persen dan kasnya minus. Pulau infrastruktur tujuh puluh tujuh persen, empat desanya terhubung, dan kasnya hampir dua kali lipat dari awal.",
+   "orig_beat": 73,
+   "face_layer": "owo17-anchor-kanan",
+   "change_v17": "anchor wajah Owo 17 ditahan (face+owo True, mode/porsi samping tidak berubah)",
+   "anchor": {
+    "sisi": "kanan",
+    "ekspresi": "menunduk lalu menatap kamera",
+    "catatan_layout": "single-left: anchor di ruang kanan kosong",
+    "tinggi_frame_pct": 34,
+    "label": null,
+    "gerak": "blink 3-4 dtk + napas + kepala menoleh ke fakta yang disebut (anti-freeze)",
+    "transisi": "crossfade 0,4 dtk tumpang tindih di batas beat, wajah tidak pernah hilang",
+    "label_allowed": false,
+    "catatan_v19": "wajah-saja tanpa label teks (hud_v19 show_label=False); chip tahun slot kiri disjoint dari chip/rail Owo"
+   },
+   "v17_beat": [
+    74
+   ],
+   "beat": 72,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "chip",
+    "window": [
+     437.739,
+     441.572
+    ],
+    "chip_allowed": true,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": false,
+    "text_layers_max": 2,
+    "owo_present": true,
+    "owo_layout": "rail",
+    "owo_side": 1,
+    "owo_window": [
+     437.289,
+     441.922
+    ],
+    "owo_label_allowed": false,
+    "pill_allowed": true
+   },
+   "change_v19": "HUD v19: chip tahun slot kiri (8,3,188,43) disjoint dari Owo; label Owo mati -> overlap 0, lapis teks 2"
+  },
+  {
+   "t0": 441.922,
+   "t1": 448.514,
+   "dur": 6.592,
+   "line": 31,
+   "lines": [
+    31
+   ],
+   "sentence_idx": [
+    90,
+    91
+   ],
+   "mode": "side",
+   "divider_dx": null,
+   "focus": [
+    620,
+    760
+   ],
+   "focus_label": "desa_owo",
+   "zoomW": null,
+   "side_seg": "v15-dua-kehidupan",
+   "face_present": true,
+   "owo_present": true,
+   "year": 10,
+   "label": "VONIS wajah Owo: bantuan yang berhenti lebih menyakitkan dari jalan belum selesai",
+   "narration_line": "Jadi siapa yang menang? Bansos menang di tahun pertama, itu fakta. Tapi bantuan yang berhenti terasa jauh lebih menyakitkan daripada jalan yang belum selesai. Yang satu memberi ikan, yang satu membangun jalan ke pasar ikan.",
+   "orig_beat": 74,
+   "face_layer": "side-scene",
+   "change_v17": " | vonis: Owo full-scene, anchor OFF (anti dobel), crossfade 0,4 dtk ke/dari anchor",
+   "v17_beat": [
+    75
+   ],
+   "beat": 73,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "none",
+    "window": null,
+    "chip_allowed": false,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": false,
+    "text_layers_max": 1,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": false
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 448.514,
+   "t1": 452.463,
+   "dur": 3.949,
+   "line": 31,
+   "lines": [
+    31,
+    32
+   ],
+   "sentence_idx": [
+    91,
+    92
+   ],
+   "mode": "split",
+   "divider_dx": 480,
+   "focus": [
+    1010,
+    1035
+   ],
+   "focus_label": "pasar",
+   "zoomW": 1000,
+   "side_seg": null,
+   "face_present": true,
+   "owo_present": true,
+   "year": 10,
+   "label": "Yang satu memberi ikan, yang satu membangun jalan ke pasar ikan",
+   "narration_line": "Jadi siapa yang menang? Bansos menang di tahun pertama, itu fakta. Tapi bantuan yang berhenti terasa jauh lebih menyakitkan daripada jalan yang belum selesai. Yang satu memberi ikan, yang satu membangun jalan ke pasar ikan.",
+   "orig_beat": 75,
+   "face_layer": "owo17-anchor-kanan",
+   "change_v17": "anchor wajah Owo 17 ditahan (face+owo True, mode/porsi samping tidak berubah)",
+   "anchor": {
+    "sisi": "kanan",
+    "ekspresi": "netral, tangan menunjuk dua arah bergantian",
+    "catatan_layout": "split ikan vs jalan, anchor kanan bawah",
+    "tinggi_frame_pct": 34,
+    "label": null,
+    "gerak": "blink 3-4 dtk + napas + kepala menoleh ke fakta yang disebut (anti-freeze)",
+    "transisi": "crossfade 0,4 dtk tumpang tindih di batas beat, wajah tidak pernah hilang",
+    "label_allowed": false,
+    "catatan_v19": "wajah-saja tanpa label teks (hud_v19 show_label=False); chip tahun slot kiri disjoint dari chip/rail Owo"
+   },
+   "v17_beat": [
+    76
+   ],
+   "beat": 74,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "chip",
+    "window": [
+     448.964,
+     452.113
+    ],
+    "chip_allowed": true,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": false,
+    "text_layers_max": 2,
+    "owo_present": true,
+    "owo_layout": "chip",
+    "owo_side": 1,
+    "owo_window": [
+     448.514,
+     452.463
+    ],
+    "owo_label_allowed": false,
+    "pill_allowed": true
+   },
+   "change_v19": "HUD v19: chip tahun slot kiri (8,3,188,43) disjoint dari Owo; label Owo mati -> overlap 0, lapis teks 2"
+  },
+  {
+   "t0": 452.463,
+   "t1": 459.052,
+   "dur": 6.589,
+   "line": 32,
+   "lines": [
+    32
+   ],
+   "sentence_idx": [
+    92
+   ],
+   "mode": "side",
+   "divider_dx": null,
+   "focus": [
+    1010,
+    1035
+   ],
+   "focus_label": "pasar",
+   "zoomW": null,
+   "side_seg": "v16-warung-interior",
+   "face_present": true,
+   "owo_present": true,
+   "year": 10,
+   "label": "INTERIOR warung: rakyat butuh makan hari ini, negara bangun jalan menuju besok",
+   "narration_line": "Pelajaran dari dua pulau ini sederhana: rakyat butuh makan hari ini, tapi negara juga harus membangun jalan menuju besok. Bantuan menolong orang berdiri, jalan membuat mereka berjalan sendiri.",
+   "orig_beat": 76,
+   "face_layer": "side-scene",
+   "change_v17": " | vonis: Owo full-scene, anchor OFF (anti dobel), crossfade 0,4 dtk ke/dari anchor",
+   "v17_beat": [
+    77
+   ],
+   "beat": 75,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "none",
+    "window": null,
+    "chip_allowed": false,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": false,
+    "text_layers_max": 1,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": false
+   },
+   "change_v19": null
+  },
+  {
+   "t0": 459.052,
+   "t1": 466.941,
+   "dur": 7.889,
+   "line": 32,
+   "lines": [
+    32,
+    33
+   ],
+   "sentence_idx": [
+    92,
+    93,
+    94
+   ],
+   "mode": "single-right",
+   "divider_dx": 0,
+   "focus": [
+    800,
+    850
+   ],
+   "focus_label": "jalan",
+   "zoomW": 1100,
+   "side_seg": null,
+   "face_present": true,
+   "owo_present": true,
+   "year": 10,
+   "label": "VONIS pulau tunggal kanan: bantuan menolong berdiri, jalan membuat berjalan sendiri",
+   "narration_line": "Pelajaran dari dua pulau ini sederhana: rakyat butuh makan hari ini, tapi negara juga harus membangun jalan menuju besok. Bantuan menolong orang berdiri, jalan membuat mereka berjalan sendiri.",
+   "orig_beat": 77,
+   "face_layer": "owo17-anchor-kiri",
+   "change_v17": "anchor wajah Owo 17 ditahan (face+owo True, mode/porsi samping tidak berubah)",
+   "anchor": {
+    "sisi": "kiri",
+    "ekspresi": "senyum tegak",
+    "catatan_layout": "single-right: anchor di ruang kiri kosong",
+    "tinggi_frame_pct": 34,
+    "label": null,
+    "gerak": "blink 3-4 dtk + napas + kepala menoleh ke fakta yang disebut (anti-freeze)",
+    "transisi": "crossfade 0,4 dtk tumpang tindih di batas beat, wajah tidak pernah hilang",
+    "label_allowed": false,
+    "catatan_v19": "wajah-saja tanpa label teks (hud_v19 show_label=False); chip tahun slot kiri disjoint dari chip/rail Owo"
+   },
+   "v17_beat": [
+    78
+   ],
+   "beat": 76,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "chip",
+    "window": [
+     459.502,
+     466.591
+    ],
+    "chip_allowed": true,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": false,
+    "text_layers_max": 2,
+    "owo_present": true,
+    "owo_layout": "rail",
+    "owo_side": 0,
+    "owo_window": [
+     459.052,
+     466.941
+    ],
+    "owo_label_allowed": false,
+    "pill_allowed": true
+   },
+   "change_v19": "HUD v19: chip tahun slot kiri (8,3,188,43) disjoint dari Owo; label Owo mati -> overlap 0, lapis teks 2"
+  },
+  {
+   "t0": 466.941,
+   "t1": 472.679,
+   "dur": 5.738,
+   "line": 33,
+   "lines": [
+    33
+   ],
+   "sentence_idx": [
+    94,
+    95
+   ],
+   "mode": "split",
+   "divider_dx": 480,
+   "focus": [
+    900,
+    675
+   ],
+   "focus_label": "pulau",
+   "zoomW": 1400,
+   "side_seg": null,
+   "face_present": true,
+   "owo_present": true,
+   "year": 10,
+   "label": "Kalau kamu pemimpin 10 tahun, kamu pilih yang mana?",
+   "narration_line": "Kalau kamu jadi pemimpin dengan masa jabatan sepuluh tahun, kamu pilih yang mana? Bagi-bagi bantuan sekarang, atau bangun jalan untuk selamanya? Tulis pilihanmu di komentar, dan ceritakan alasannya.",
+   "orig_beat": 78,
+   "face_layer": "owo17-anchor-kanan",
+   "change_v17": "anchor wajah Owo 17 ditahan (face+owo True, mode/porsi samping tidak berubah)",
+   "anchor": {
+    "sisi": "kanan",
+    "ekspresi": "menatap kamera, alis naik (bertanya ke penonton)",
+    "catatan_layout": "split pertanyaan pilihan",
+    "tinggi_frame_pct": 34,
+    "label": null,
+    "gerak": "blink 3-4 dtk + napas + kepala menoleh ke fakta yang disebut (anti-freeze)",
+    "transisi": "crossfade 0,4 dtk tumpang tindih di batas beat, wajah tidak pernah hilang",
+    "label_allowed": false,
+    "catatan_v19": "wajah-saja tanpa label teks (hud_v19 show_label=False); chip tahun slot kiri disjoint dari chip/rail Owo"
+   },
+   "v17_beat": [
+    79
+   ],
+   "beat": 77,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "chip",
+    "window": [
+     467.391,
+     472.329
+    ],
+    "chip_allowed": true,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": false,
+    "text_layers_max": 2,
+    "owo_present": true,
+    "owo_layout": "chip",
+    "owo_side": 1,
+    "owo_window": [
+     466.941,
+     472.679
+    ],
+    "owo_label_allowed": false,
+    "pill_allowed": true
+   },
+   "change_v19": "HUD v19: chip tahun slot kiri (8,3,188,43) disjoint dari Owo; label Owo mati -> overlap 0, lapis teks 2"
+  },
+  {
+   "t0": 472.679,
+   "t1": 476.397,
+   "dur": 3.718,
+   "line": 33,
+   "lines": [
+    33
+   ],
+   "sentence_idx": [
+    95
+   ],
+   "mode": "split",
+   "divider_dx": null,
+   "focus": [
+    1010,
+    1075
+   ],
+   "focus_label": "kota",
+   "zoomW": null,
+   "side_seg": null,
+   "face_present": true,
+   "owo_present": true,
+   "year": 10,
+   "label": "KARTU pilihan: bagi-bagi bantuan sekarang vs bangun jalan selamanya",
+   "narration_line": "Kalau kamu jadi pemimpin dengan masa jabatan sepuluh tahun, kamu pilih yang mana? Bagi-bagi bantuan sekarang, atau bangun jalan untuk selamanya? Tulis pilihanmu di komentar, dan ceritakan alasannya.",
+   "orig_beat": 79,
+   "face_layer": "owo17-anchor-kanan",
+   "change_v17": "anchor wajah Owo 17 ditahan (face+owo True, mode/porsi samping tidak berubah)",
+   "anchor": {
+    "sisi": "kanan",
+    "ekspresi": "menunjuk dua opsi kartu bergantian",
+    "catatan_layout": "kartu pilihan digeser kiri 8%",
+    "tinggi_frame_pct": 34,
+    "label": null,
+    "gerak": "blink 3-4 dtk + napas + kepala menoleh ke fakta yang disebut (anti-freeze)",
+    "transisi": "crossfade 0,4 dtk tumpang tindih di batas beat, wajah tidak pernah hilang",
+    "label_allowed": false,
+    "catatan_v19": "wajah-saja tanpa label teks (hud_v19 show_label=False); chip tahun slot kiri disjoint dari chip/rail Owo"
+   },
+   "card_kind": "choice",
+   "v17_beat": [
+    80
+   ],
+   "beat": 78,
+   "change_v18": "mode card->split + card_kind=choice: kartu ini bukan vonis kepuasan, tidak boleh ditimpakan bar % kepuasan",
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "card",
+    "window": [
+     473.129,
+     476.047
+    ],
+    "chip_allowed": false,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": true,
+    "card": {
+     "kind": "choice",
+     "label": "KAMU PILIH YANG MANA?",
+     "left_label": "BANTUAN SEKARANG",
+     "right_label": "JALAN SELAMANYA"
+    },
+    "text_layers_max": 2,
+    "owo_present": true,
+    "owo_layout": "chip",
+    "owo_side": 1,
+    "owo_window": [
+     472.679,
+     476.397
+    ],
+    "owo_label_allowed": false,
+    "pill_allowed": false
+   },
+   "change_v19": "HUD v19: wajah Owo wajah-saja di tengah, tanpa label; lapis teks maks 2"
+  },
+  {
+   "t0": 476.397,
+   "t1": 481.8,
+   "dur": 5.403,
+   "line": 33,
+   "lines": [
+    33
+   ],
+   "sentence_idx": [
+    95,
+    96
+   ],
+   "mode": "side",
+   "divider_dx": null,
+   "focus": [
+    620,
+    760
+   ],
+   "focus_label": "desa_owo",
+   "zoomW": null,
+   "side_seg": "v15-persimpangan-pilihan",
+   "face_present": true,
+   "owo_present": true,
+   "year": 10,
+   "label": "CTA Owo di persimpangan: tulis pilihanmu di komentar + alasannya (hold ekor 2,06 dtk)",
+   "narration_line": "Kalau kamu jadi pemimpin dengan masa jabatan sepuluh tahun, kamu pilih yang mana? Bagi-bagi bantuan sekarang, atau bangun jalan untuk selamanya? Tulis pilihanmu di komentar, dan ceritakan alasannya.",
+   "orig_beat": 80,
+   "face_layer": "side-scene",
+   "change_v17": " | vonis: Owo full-scene, anchor OFF (anti dobel), crossfade 0,4 dtk ke/dari anchor",
+   "v17_beat": [
+    81
+   ],
+   "beat": 79,
+   "change_v18": null,
+   "transition_s_in": 0.4,
+   "hud": {
+    "layer": "none",
+    "window": null,
+    "chip_allowed": false,
+    "subtitle_allowed": true,
+    "anchor_label_allowed": false,
+    "suppress_map_labels": false,
+    "text_layers_max": 1,
+    "owo_present": false,
+    "owo_layout": null,
+    "owo_side": null,
+    "owo_window": null,
+    "owo_label_allowed": false,
+    "pill_allowed": false
+   },
+   "change_v19": null
+  }
+ ]
+}
