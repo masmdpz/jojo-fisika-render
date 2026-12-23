@@ -1,0 +1,56 @@
+# Ricks video4-landscape chunk — SIAP UPLOAD PARENT via website sebagai pemilik
+# (aturan mas: website bukan API). URUTAN UPLOAD:
+#   1) ricks-video4-landscape.zip ke ROOT repo masmdpz/jojo-fisika-render
+#      (nama persis, web tidak bisa rename; zip dibangun gha/make-gha-zip4.sh
+#      SESUDAH scene freeze, cek md5 scene di dalam zip == scene lokal).
+#   2) file ini TERAKHIR sebagai .github/workflows/ricks-video4-landscape-chunk.yml
+#      (Add file -> Create new file bila folder tersembunyi ditolak).
+#      Push workflow memicu run default [360,540); dispatch paralel:
+#      540-720, dan 720-900 bila Tabel B (HF belum terbukti three.js).
+# Target 960x540@30, total 900 frame. Batas terbukti 600 frame/job;
+# paket ini 180/job agar paralel dan gagalnya murah. Jangan hapus repo/aset.
+name: ricks-video4-landscape-chunk
+on:
+  workflow_dispatch:
+    inputs:
+      start: {description: "Frame awal inklusif", default: "300"}
+      end: {description: "Frame akhir EKSKLUSIF maks start+600", default: "450"}
+  push:
+    paths: ["ricks-video4-landscape.zip", ".github/workflows/ricks-video4-landscape-chunk.yml"]
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Bongkar + cek landscape
+        run: |
+          unzip -qo ricks-video4-landscape.zip
+          test -f video4-landscape/scene.html && test -f video4-landscape/render.mjs
+          grep -qE 'FPS[[:space:]]*=[[:space:]]*30([^0-9]|$)' video4-landscape/render.mjs
+          grep -qE 'W[[:space:]]*=[[:space:]]*960([^0-9]|$)' video4-landscape/render.mjs
+          grep -qE 'H[[:space:]]*=[[:space:]]*540([^0-9]|$)' video4-landscape/render.mjs
+          ls -R video4-landscape | head -n 40
+      - name: Chrome headless shell
+        run: |
+          npx -y @puppeteer/browsers install chrome-headless-shell@stable --path "$HOME/browsers" | tee /tmp/ci.txt
+          CHROME=$(awk '{print $2}' /tmp/ci.txt | tail -1); test -x "$CHROME"
+          echo "CHROME=$CHROME" >> "$GITHUB_ENV"
+      - name: Render chunk + encode 30fps + verifikasi ffprobe
+        env: {START: "${{ inputs.start || 300 }}", END: "${{ inputs.end || 450 }}"}
+        run: |
+          test $((END-START)) -gt 0 && test $((END-START)) -le 600
+          cd video4-landscape && node render.mjs frames "$START" "$END" && cd ..
+          OUT="chunk-gha-$(printf %04d $START)-$(printf %04d $END).mp4"
+          ffmpeg -y -v error -framerate 30 -start_number "$START" -i video4-landscape/frames/f%04d.png -frames:v $((END-START)) -c:v libx264 -pix_fmt yuv420p -crf 18 -movflags +faststart "$OUT"
+          N=$(ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of csv=p=0 "$OUT")
+          echo "frames=$N want=$((END-START))"; test "$N" -eq "$((END-START))"
+          W=$(ffprobe -v error -select_streams v:0 -show_entries stream=width -of csv=p=0 "$OUT")
+          H=$(ffprobe -v error -select_streams v:0 -show_entries stream=height -of csv=p=0 "$OUT")
+          echo "size=${W}x${H} want=960x540"; test "$W" = 960 && test "$H" = 540
+          ffprobe -v error -show_entries stream=width,height,r_frame_rate -show_entries format=duration,size -of default=noprint_wrappers=1 "$OUT"
+      - uses: actions/upload-artifact@v4
+        with: {name: "chunk-gha-${{ inputs.start || 300 }}-${{ inputs.end || 450 }}", path: "chunk-gha-*.mp4", if-no-files-found: error}
