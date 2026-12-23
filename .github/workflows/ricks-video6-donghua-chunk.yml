@@ -1,0 +1,54 @@
+# Ricks video6-donghua chunk — SIAP UPLOAD PARENT via website sebagai pemilik
+# (aturan mas: website bukan API). URUTAN UPLOAD:
+#   1) ricks-video6-donghua.zip ke ROOT repo render (nama persis, web tidak
+#      bisa rename; zip dibangun gha/make-gha-zip.sh SESUDAH scene freeze).
+#   2) file ini TERAKHIR sebagai .github/workflows/ricks-video6-donghua-chunk.yml
+#      Push workflow memicu run default [600,900) chunk gabungan final, VM render 0-600 paralel.
+#      Dispatch paralel sisanya: 1200-1500, 1500-1740 (total 58dtk=1740 frame).
+# Target 960x540@30. Batas terbukti 600 frame/job; paket ini 300/job.
+# Jangan hapus repo/aset sebelum render full beres + backup terverifikasi.
+name: ricks-video6-donghua-chunk
+on:
+  workflow_dispatch:
+    inputs:
+      start: {description: "Frame awal inklusif", default: "600"}
+      end: {description: "Frame akhir EKSKLUSIF maks start+600", default: "900"}
+  push:
+    paths: ["ricks-video6-donghua.zip", ".github/workflows/ricks-video6-donghua-chunk.yml"]
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Bongkar + cek landscape
+        run: |
+          unzip -qo ricks-video6-donghua.zip
+          test -f video6-donghua/scene/scene.html && test -f video6-donghua/render.mjs
+          grep -qE 'FPS[[:space:]]*=[[:space:]]*30([^0-9]|$)' video6-donghua/render.mjs
+          grep -qE 'W[[:space:]]*=[[:space:]]*960([^0-9]|$)' video6-donghua/render.mjs
+          grep -qE 'H[[:space:]]*=[[:space:]]*540([^0-9]|$)' video6-donghua/render.mjs
+          ls -R video6-donghua | head -n 40
+      - name: Chrome headless shell
+        run: |
+          npx -y @puppeteer/browsers install chrome-headless-shell@stable --path "$HOME/browsers" | tee /tmp/ci.txt
+          CHROME=$(awk '{print $2}' /tmp/ci.txt | tail -1); test -x "$CHROME"
+          echo "CHROME=$CHROME" >> "$GITHUB_ENV"
+      - name: Render chunk + encode 30fps + verifikasi ffprobe
+        env: {START: "${{ inputs.start || 600 }}", END: "${{ inputs.end || 900 }}"}
+        run: |
+          test $((END-START)) -gt 0 && test $((END-START)) -le 600
+          cd video6-donghua && node render.mjs frames "$START" "$END" && cd ..
+          OUT="chunk-gha-$(printf %04d $START)-$(printf %04d $END).mp4"
+          ffmpeg -y -v error -framerate 30 -start_number "$START" -i video6-donghua/frames/f%04d.jpg -frames:v $((END-START)) -c:v libx264 -pix_fmt yuv420p -crf 18 -movflags +faststart "$OUT"
+          N=$(ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of csv=p=0 "$OUT" | tr -d ',')
+          echo "frames=$N want=$((END-START))"; test "$N" -eq "$((END-START))"
+          W=$(ffprobe -v error -select_streams v:0 -show_entries stream=width -of csv=p=0 "$OUT" | tr -d ',')
+          H=$(ffprobe -v error -select_streams v:0 -show_entries stream=height -of csv=p=0 "$OUT" | tr -d ',')
+          echo "size=${W}x${H} want=960x540"; test "$W" = 960 && test "$H" = 540
+          ffprobe -v error -show_entries stream=width,height,r_frame_rate -show_entries format=duration,size -of default=noprint_wrappers=1 "$OUT"
+      - uses: actions/upload-artifact@v4
+        with: {name: "chunk-gha-${{ inputs.start || 600 }}-${{ inputs.end || 900 }}", path: "chunk-gha-*.mp4", if-no-files-found: error}
