@@ -1,0 +1,43 @@
+# Ricks video2 chunk — SIAP UPLOAD PARENT via website sebagai pemilik
+# (aturan mas: website bukan API). Upload ricks-video2.zip ke ROOT repo
+# render, buat .github/workflows/ricks-video2-chunk.yml isi file ini.
+# Default range 240-360; dispatch lain maks 600 frame/job.
+name: ricks-video2-chunk
+on:
+  workflow_dispatch:
+    inputs:
+      start: {description: "Frame awal inklusif", default: "240"}
+      end: {description: "Frame akhir EKSKLUSIF maks start+600", default: "360"}
+  push:
+    paths: ["ricks-video2.zip", ".github/workflows/ricks-video2-chunk.yml"]
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Bongkar + cek
+        run: |
+          unzip -qo ricks-video2.zip
+          test -f video2/scene.html && test -f video2/render.mjs && test -f video2/characters/rick.js && test -f video2/vendor/three.module.min.js
+          ls -R video2 | head -n 40
+      - name: Chrome headless shell
+        run: |
+          npx -y @puppeteer/browsers install chrome-headless-shell@stable --path "$HOME/browsers" | tee /tmp/ci.txt
+          CHROME=$(awk '{print $2}' /tmp/ci.txt | tail -1); test -x "$CHROME"
+          echo "CHROME=$CHROME" >> "$GITHUB_ENV"
+      - name: Render chunk + encode + verifikasi
+        env: {START: "${{ inputs.start || 240 }}", END: "${{ inputs.end || 360 }}"}
+        run: |
+          test $((END-START)) -gt 0 && test $((END-START)) -le 600
+          cd video2 && node render.mjs frames "$START" "$END" && cd ..
+          OUT="chunk-gha-video2-$(printf %04d $START)-$(printf %04d $END).mp4"
+          ffmpeg -y -v error -framerate 24 -start_number "$START" -i video2/frames/f%04d.png -frames:v $((END-START)) -c:v libx264 -pix_fmt yuv420p -crf 18 -movflags +faststart "$OUT"
+          N=$(ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of csv=p=0 "$OUT")
+          echo "frames=$N want=$((END-START))"; test "$N" -eq "$((END-START))"
+          ffprobe -v error -show_entries stream=width,height,r_frame_rate -show_entries format=duration,size -of default=noprint_wrappers=1 "$OUT"
+      - uses: actions/upload-artifact@v4
+        with: {name: "chunk-gha-video2-${{ inputs.start || 240 }}-${{ inputs.end || 360 }}", path: "chunk-gha-video2-*.mp4", if-no-files-found: error}
