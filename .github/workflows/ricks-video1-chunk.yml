@@ -1,0 +1,77 @@
+# Ricks 2.5D video1 — chunk render GitHub Actions (mesin ketiga).
+# SIAP UPLOAD PARENT via website sebagai pemilik ke repo masmdpz/jojo-fisika-render
+# (aturan mas: website, bukan API — API tidak punya izin Workflows + kartu izin).
+#   1) Upload ricks-video1.zip ke ROOT repo (nama persis; web tak bisa rename).
+#      Zip dibuat make-gha-zip.sh sesudah script render utama gate1 terintegrasi:
+#      isinya video1/scene.html + video1/render.mjs + video1/vendor/ (+ aset
+#      yang dirujuk scene). JANGAN hapus repo/aset lama di repo.
+#   2) Buat file .github/workflows/ricks-video1-chunk.yml, tempel isi file ini.
+#   3) SEBELUM upload: ganti default start/end di bawah = range GHA dari
+#      manifest.json (gen_chunks.py), maks 600 frame/job (terbukti v15/v27).
+#   4) Push zip/yml memicu run default; range lain: Actions ->
+#      ricks-video1-chunk -> Run workflow (dispatch paralel boleh, per chunk).
+# Frame: START inklusif, END EKSKLUSIF (kontrak render.mjs). 540x960@24.
+# Artifact chunk-gha-<start>-<end>.mp4 = video saja; audio/gabung/QA di VM.
+# Chunk beres DIUNDUH, jangan dirender ulang. Hapus aset repo hanya sesudah
+# render full beres + backup terverifikasi (Drive + lokal).
+name: ricks-video1-chunk
+on:
+  workflow_dispatch:
+    inputs:
+      start: {description: "Frame awal (inklusif)", default: "240"}
+      end: {description: "Frame akhir (EKSKLUSIF, maks start+600)", default: "360"}
+      fps: {description: "FPS", default: "24"}
+  push:
+    paths: ["ricks-video1.zip", ".github/workflows/ricks-video1-chunk.yml"]
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - name: Siapkan ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Bongkar video1 dari zip + cek isi
+        run: |
+          unzip -qo ricks-video1.zip
+          ls -R video1 | head -n 50
+          test -f video1/scene.html && test -f video1/render.mjs \
+            || { echo 'ISI ZIP BELUM LENGKAP: scene.html/render.mjs gate1 belum masuk zip'; exit 1; }
+      - name: Pasang chrome-headless-shell
+        run: |
+          npx -y @puppeteer/browsers install chrome-headless-shell@stable --path "$HOME/browsers" \
+            | tee /tmp/chrome-install.txt
+          CHROME=$(awk '{print $2}' /tmp/chrome-install.txt | tail -1)
+          test -x "$CHROME" || { echo "chrome tidak ketemu: $CHROME"; exit 1; }
+          echo "CHROME=$CHROME" >> "$GITHUB_ENV"
+          "$CHROME" --version || true
+      - name: Render chunk + encode + verifikasi ffprobe
+        env:
+          START: ${{ inputs.start || 240 }}
+          END: ${{ inputs.end || 360 }}
+          FPS: ${{ inputs.fps || 24 }}
+        run: |
+          test $((END - START)) -gt 0 && test $((END - START)) -le 600 \
+            || { echo "range harus 1..600 frame"; exit 1; }
+          OUT="chunk-gha-$(printf %04d $START)-$(printf %04d $END).mp4"
+          echo "render [$START,$END) $((END-START)) frame -> $OUT CHROME=$CHROME"
+          bash video1/render-chunk.sh video1 "$START" "$END" "$PWD/$OUT" "$FPS" \
+            || { echo 'render-chunk.sh tidak ada di zip, pakai jalur langsung'; \
+                 cd video1 && node render.mjs frames "$START" "$END" && cd ..; \
+                 ffmpeg -y -v error -framerate "$FPS" -start_number "$START" \
+                   -i video1/frames/f%04d.png -frames:v $((END-START)) \
+                   -c:v libx264 -pix_fmt yuv420p -crf 18 -movflags +faststart "$OUT"; }
+          N=$(ffprobe -v error -count_frames -select_streams v:0 \
+            -show_entries stream=nb_read_frames -of csv=p=0 "$OUT")
+          echo "chunk frames=$N want=$((END-START))"
+          test "$N" -eq "$((END-START))" || { echo 'frame chunk tidak pas'; exit 1; }
+          ffprobe -v error -show_entries stream=width,height,r_frame_rate \
+            -show_entries format=duration,size -of default=noprint_wrappers=1 "$OUT"
+          echo "OUT=$OUT" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chunk-gha-${{ inputs.start || 240 }}-${{ inputs.end || 360 }}
+          path: chunk-gha-*.mp4
+          if-no-files-found: error
