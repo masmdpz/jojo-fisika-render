@@ -44,10 +44,10 @@ jobs:
           cd video5-donghua && node render.mjs frames "$START" "$END" && cd ..
           OUT="chunk-gha-$(printf %04d $START)-$(printf %04d $END).mp4"
           ffmpeg -y -v error -framerate 30 -start_number "$START" -i video5-donghua/frames/f%04d.jpg -frames:v $((END-START)) -c:v libx264 -pix_fmt yuv420p -crf 18 -movflags +faststart "$OUT"
-          N=$(ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of csv=p=0 "$OUT")
+          N=$(ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of csv=p=0 "$OUT" | tr -d ',')
           echo "frames=$N want=$((END-START))"; test "$N" -eq "$((END-START))"
-          W=$(ffprobe -v error -select_streams v:0 -show_entries stream=width -of csv=p=0 "$OUT")
-          H=$(ffprobe -v error -select_streams v:0 -show_entries stream=height -of csv=p=0 "$OUT")
+          W=$(ffprobe -v error -select_streams v:0 -show_entries stream=width -of csv=p=0 "$OUT" | tr -d ',')
+          H=$(ffprobe -v error -select_streams v:0 -show_entries stream=height -of csv=p=0 "$OUT" | tr -d ',')
           echo "size=${W}x${H} want=960x540"; test "$W" = 960 && test "$H" = 540
           ffprobe -v error -show_entries stream=width,height,r_frame_rate -show_entries format=duration,size -of default=noprint_wrappers=1 "$OUT"
       - uses: actions/upload-artifact@v4
