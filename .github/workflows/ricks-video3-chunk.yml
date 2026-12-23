@@ -1,0 +1,51 @@
+# Ricks video3 chunk — SIAP UPLOAD PARENT via website sebagai pemilik
+# (aturan mas: website bukan API). URUTAN UPLOAD: 
+#   1) ricks-video3.zip ke ROOT repo masmdpz/jojo-fisika-render (nama persis,
+#      web tidak bisa rename; zip dibangun gha/make-gha-zip3.sh SESUDAH
+#      scene freeze, cek md5 scene di dalam zip == scene lokal).
+#   2) file ini TERAKHIR sebagai .github/workflows/ricks-video3-chunk.yml
+#      (Add file -> Create new file bila folder tersembunyi ditolak).
+#      Push workflow memicu run default [180,285); chunk lain dispatch
+#      paralel: 285-390, dan 390-450 bila HF tidak terbukti (fallback).
+# Batas terbukti 600 frame/job; paket ini sengaja 105/60 per job agar
+# job jalan paralel dan gagalnya murah. Jangan hapus repo/aset lama.
+name: ricks-video3-chunk
+on:
+  workflow_dispatch:
+    inputs:
+      start: {description: "Frame awal inklusif", default: "180"}
+      end: {description: "Frame akhir EKSKLUSIF maks start+600", default: "285"}
+  push:
+    paths: ["ricks-video3.zip", ".github/workflows/ricks-video3-chunk.yml"]
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Bongkar + cek
+        run: |
+          unzip -qo ricks-video3.zip
+          test -f video3/scene.html && test -f video3/render.mjs
+          grep -qE 'FPS[[:space:]]*=[[:space:]]*30([^0-9]|$)' video3/render.mjs
+          ls -R video3 | head -n 40
+      - name: Chrome headless shell
+        run: |
+          npx -y @puppeteer/browsers install chrome-headless-shell@stable --path "$HOME/browsers" | tee /tmp/ci.txt
+          CHROME=$(awk '{print $2}' /tmp/ci.txt | tail -1); test -x "$CHROME"
+          echo "CHROME=$CHROME" >> "$GITHUB_ENV"
+      - name: Render chunk + encode 30fps + verifikasi ffprobe
+        env: {START: "${{ inputs.start || 180 }}", END: "${{ inputs.end || 285 }}"}
+        run: |
+          test $((END-START)) -gt 0 && test $((END-START)) -le 600
+          cd video3 && node render.mjs frames "$START" "$END" && cd ..
+          OUT="chunk-gha-$(printf %04d $START)-$(printf %04d $END).mp4"
+          ffmpeg -y -v error -framerate 30 -start_number "$START" -i video3/frames/f%04d.png -frames:v $((END-START)) -c:v libx264 -pix_fmt yuv420p -crf 18 -movflags +faststart "$OUT"
+          N=$(ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of csv=p=0 "$OUT")
+          echo "frames=$N want=$((END-START))"; test "$N" -eq "$((END-START))"
+          ffprobe -v error -show_entries stream=width,height,r_frame_rate -show_entries format=duration,size -of default=noprint_wrappers=1 "$OUT"
+      - uses: actions/upload-artifact@v4
+        with: {name: "chunk-gha-${{ inputs.start || 180 }}-${{ inputs.end || 285 }}", path: "chunk-gha-*.mp4", if-no-files-found: error}
