@@ -1,0 +1,75 @@
+# Ricks 2.5D tes10 — chunk render di GitHub Actions (mesin ketiga).
+# SIAP UPLOAD PARENT via website sebagai pemilik ke repo render public
+# (aturan mas: website, bukan API — API tidak punya izin Workflows).
+#   1) Upload ricks-tes10.zip ke root repo (nama persis, web tak bisa rename)
+#   2) Buat file .github/workflows/ricks-tes10-chunk.yml, tempel isi file ini
+#   3) Push memicu run (paths) ATAU Actions -> ricks-tes10-chunk -> Run workflow
+# Frame: START inklusif, END EKSKLUSIF (sesuai render.mjs). Default chunk
+# ketiga 160..239. Tes10 = 240 frame 540x960 @24fps, BUKAN final 1080.
+# Artifact: chunk-gha-tes10-<start>-<end>.mp4 (video saja, tanpa audio;
+# audio + gabung + QA di VM). Chunk beres diunduh, jangan dirender ulang.
+name: ricks-tes10-chunk
+on:
+  workflow_dispatch:
+    inputs:
+      start: {description: "Frame awal (inklusif)", default: "160"}
+      end: {description: "Frame akhir (EKSKLUSIF, maks 240)", default: "240"}
+  push:
+    paths: ["ricks-tes10.zip", ".github/workflows/ricks-tes10-chunk.yml"]
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - name: Siapkan ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Bongkar tes10 dari zip
+        run: |
+          unzip -qo ricks-tes10.zip
+          ls -R tes10
+          test -f tes10/scene.html && test -f tes10/render.mjs \
+            && test -f tes10/vendor/three.module.min.js \
+            || { echo 'isi zip tidak lengkap'; exit 1; }
+      - name: Pasang chrome-headless-shell
+        run: |
+          npx -y @puppeteer/browsers install chrome-headless-shell@stable --path "$HOME/browsers" \
+            | tee /tmp/chrome-install.txt
+          CHROME=$(awk '{print $2}' /tmp/chrome-install.txt | tail -1)
+          test -x "$CHROME" || { echo "chrome tidak ketemu: $CHROME"; exit 1; }
+          echo "CHROME=$CHROME" >> "$GITHUB_ENV"
+          "$CHROME" --version || true
+      - name: Render chunk frame
+        working-directory: tes10
+        env:
+          START: ${{ inputs.start || 160 }}
+          END: ${{ inputs.end || 240 }}
+        run: |
+          echo "render frame $START..$((END-1)) ($((END-START)) frame) CHROME=$CHROME"
+          node render.mjs frames "$START" "$END"
+          N=$(ls frames/f*.png | wc -l)
+          echo "png=$N want=$((END-START))"
+          test "$N" -eq "$((END-START))" || { echo 'jumlah frame tidak pas'; exit 1; }
+      - name: Encode chunk mp4 + verifikasi ffprobe
+        working-directory: tes10
+        env:
+          START: ${{ inputs.start || 160 }}
+          END: ${{ inputs.end || 240 }}
+        run: |
+          OUT="chunk-gha-tes10-${START}-${END}.mp4"
+          ffmpeg -y -v error -framerate 24 -start_number "$START" \
+            -i frames/f%04d.png -frames:v "$((END-START))" \
+            -c:v libx264 -pix_fmt yuv420p -crf 18 -movflags +faststart "$OUT"
+          N=$(ffprobe -v error -count_frames -select_streams v:0 \
+            -show_entries stream=nb_read_frames -of csv=p=0 "$OUT")
+          echo "chunk frames=$N want=$((END-START))"
+          test "$N" -eq "$((END-START))" || { echo 'frame chunk tidak pas'; exit 1; }
+          ffprobe -v error -show_entries stream=width,height,r_frame_rate,nb_frames \
+            -show_entries format=duration -of default=noprint_wrappers=1 "$OUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chunk-gha-tes10-${{ inputs.start || 160 }}-${{ inputs.end || 240 }}
+          path: tes10/chunk-gha-tes10-*.mp4
+          if-no-files-found: error
