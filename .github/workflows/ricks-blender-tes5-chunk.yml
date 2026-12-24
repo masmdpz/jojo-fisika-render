@@ -1,0 +1,25 @@
+name: ricks-blender-tes5-chunk
+on:
+  push:
+    paths: ['.github/workflows/ricks-blender-tes5-chunk.yml','ricks-blender-tes5.zip']
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Blender + EGL
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgl1 libxkbcommon0 ffmpeg
+          curl -fsSL -o /tmp/b.tar.xz https://mirrors.ocf.berkeley.edu/blender/release/Blender4.2/blender-4.2.9-linux-x64.tar.xz
+          tar -xf /tmp/b.tar.xz -C /tmp && mv /tmp/blender-4.2.9-linux-x64 /tmp/blender
+      - name: Render chunk 101-150
+        run: |
+          unzip -o ricks-blender-tes5.zip
+          mkdir -p frames
+          RENDER_NOW=1 ENGINE=CYCLES SAMPLES=4 RESX=640 RESY=360 FSTART=101 FEND=150 OUTDIR=$PWD/frames /tmp/blender/blender -b --python scene_blender.py
+          ffmpeg -y -framerate 30 -start_number 101 -i frames/frame_%04d.png -c:v libx264 -pix_fmt yuv420p chunk-gha-101-150.mp4
+          ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames,width,height -of csv chunk-gha-101-150.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chunk-gha-101-150
+          path: chunk-gha-101-150.mp4
